@@ -1,4 +1,5 @@
 import http.client
+from contextlib import closing
 import os
 import socket
 import sqlite3
@@ -40,7 +41,7 @@ class GatewayTests(unittest.TestCase):
     def call(self,env,**kw):
         return post(self.g.server_port,env,**kw)
     def count(self):
-        with sqlite3.connect(self.db) as db:
+        with closing(sqlite3.connect(self.db)) as db:
             if not db.execute("SELECT 1 FROM sqlite_master WHERE name='effects'").fetchone(): return 0
             return db.execute("SELECT count(*) FROM effects").fetchone()[0]
     def fault(self,node):
@@ -175,3 +176,25 @@ class GatewayTests(unittest.TestCase):
         env=self.envelope()
         self.assertEqual(self.call(env)[0],200)
         self.assertEqual(self.count(),1)
+
+    def test_reserved_origin_requires_correct_grant(self):
+        from hs_gateway.policy import observe
+        env=self.envelope(); q,ev=observe(env,self.keys,self.now)
+        s=State(self.db,self.policy)
+        try: self.assertTrue(s.reserve(q,ev,now=self.now)["allowed"])
+        finally: s.close()
+        self.assertFalse(send(self.path,grant_envelope(q,self.keys["beta"]["origin"]))["ok"])
+        self.assertFalse(send(self.path,grant_envelope(q|{"params":{"value":"different"}},self.keys["alpha"]["origin"]))["ok"])
+        self.assertEqual(self.count(),0)
+        self.assertTrue(send(self.path,grant_envelope(q,self.keys["alpha"]["origin"]))["ok"])
+        self.assertEqual(self.count(),1)
+
+    def test_origin_grant_expiry_after_reservation(self):
+        from hs_gateway.policy import observe
+        env=self.envelope(); q,ev=observe(env,self.keys,self.now)
+        s=State(self.db,self.policy)
+        try: self.assertTrue(s.reserve(q,ev,now=self.now)["allowed"])
+        finally: s.close()
+        self.now=q["expires"]
+        self.assertFalse(send(self.path,grant_envelope(q,self.keys["alpha"]["origin"]))["ok"])
+        self.assertEqual(self.count(),0)

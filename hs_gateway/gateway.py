@@ -26,7 +26,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.close_connection=True
     def do_POST(self):
         self.close_connection=True
-        if self.path!="/v1/execute":
+        if self.path!="/v1/execute" or self.requestline not in ("POST /v1/execute HTTP/1.0","POST /v1/execute HTTP/1.1"):
             return self.answer(404,{"ok":False,"status":"route_denied"})
         try:
             require(self.headers.get_all("Host")==[f"127.0.0.1:{self.server.server_port}"],"host")
