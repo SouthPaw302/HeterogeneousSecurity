@@ -23,7 +23,7 @@ def policy():
         ("approve_c","authorization",["admin_a"],None),
         ("fresh","freshness",[],None),
         ("health_check","health",[],None),
-        ("behavior","integrity",[],None),
+        ("integrity_check","integrity",[],None),
     ]
     roots = ["cipher","edge","pad_custody","endpoint","public_key","physical_root","admin_a","admin_b"]
     nodes = [node(x) for x in roots]
@@ -36,8 +36,8 @@ def policy():
         return dict(tenant="demo",actor=actor,action=action,resource=resource,params={},
                     requirements=requirements,effect=effect)
     return dict(version="hs.policy.v1",nodes=nodes,rules=[
-        rule("operator","read","private",core+[group("confidentiality","tls","alternate"),group("integrity","behavior")]),
-        rule("operator","read","public",core+[group("integrity","behavior")]),
+        rule("operator","read","private",core+[group("confidentiality","tls","alternate"),group("integrity","integrity_check")]),
+        rule("operator","read","public",core+[group("integrity","integrity_check")]),
         rule("recovery","release","cipher",core+[group("health","health_check")],"release")])
 
 def req(i="one", epoch=0, *, actor="operator", action="read", resource="private", now=NOW):

@@ -155,12 +155,13 @@ class Policy:
         require(set(failed) <= self.nodes.keys(), "unknown_failure")
         return {k for k in self.nodes if (self.closure[k] | {k}) & set(failed)}
 
-    def evaluate(self, req, evidence, failed, now, epoch):
+    def evaluate(self, req, evidence, failed, now, epoch, *, epoch_since=0):
         result = {"allowed":False,"reason":"denied","epoch":epoch,"disabled":[],
                   "unmet":[],"witnesses":[]}
         try:
             q = request(req)
-            number(now); number(epoch)
+            number(now); number(epoch); number(epoch_since)
+            require(epoch_since <= now, "invalid_epoch_time")
             disabled = self.disabled(failed)
             result["disabled"] = sorted(disabled)
             require(q["epoch"] == epoch, "stale_epoch")
@@ -189,7 +190,7 @@ class Policy:
                 # Duplicate or contradictory observations are ambiguous, even if one is stale.
                 if len(rows) == 1 and m not in disabled:
                     e = rows[0]
-                    if e["status"] == "pass" and 0 <= e["observed"] <= now < e["expires"] and now-e["observed"] <= 60 and e["expires"]-e["observed"] <= 60:
+                    if e["status"] == "pass" and epoch_since <= e["observed"] <= now < e["expires"] and now-e["observed"] <= 60 and e["expires"]-e["observed"] <= 60:
                         eligible[m] = e["id"]
             for g in rule["requirements"]:
                 good = sorted(set(g["members"]) & eligible.keys())
@@ -219,14 +220,18 @@ class State:
     def __init__(self, path, policy):
         self.policy = policy
         self.db = sqlite3.connect(path, timeout=5, isolation_level=None)
-        self.db.execute("PRAGMA journal_mode=WAL")
-        self.db.execute("PRAGMA synchronous=FULL")
-        with self.tx():
-            self.db.execute("CREATE TABLE IF NOT EXISTS state(singleton INTEGER PRIMARY KEY CHECK(singleton=1), policy TEXT NOT NULL, epoch INTEGER NOT NULL, clock INTEGER NOT NULL)")
-            self.db.execute("CREATE TABLE IF NOT EXISTS faults(node TEXT PRIMARY KEY, permanent INTEGER NOT NULL CHECK(permanent IN (0,1)))")
-            self.db.execute("CREATE TABLE IF NOT EXISTS reservations(tenant TEXT, id TEXT, nonce TEXT, binding TEXT NOT NULL, epoch INTEGER NOT NULL, PRIMARY KEY(tenant,id), UNIQUE(tenant,nonce))")
-            self.db.execute("INSERT OR IGNORE INTO state VALUES(1,?,0,0)", (policy.encoding,))
-            require(self.db.execute("SELECT policy FROM state WHERE singleton=1").fetchone()[0] == policy.encoding, "policy_replacement_forbidden")
+        try:
+            self.db.execute("PRAGMA journal_mode=WAL")
+            self.db.execute("PRAGMA synchronous=FULL")
+            with self.tx():
+                self.db.execute("CREATE TABLE IF NOT EXISTS state(singleton INTEGER PRIMARY KEY CHECK(singleton=1), policy TEXT NOT NULL, epoch INTEGER NOT NULL, clock INTEGER NOT NULL, epoch_since INTEGER NOT NULL)")
+                self.db.execute("CREATE TABLE IF NOT EXISTS faults(node TEXT PRIMARY KEY, permanent INTEGER NOT NULL CHECK(permanent IN (0,1)))")
+                self.db.execute("CREATE TABLE IF NOT EXISTS reservations(tenant TEXT, id TEXT, nonce TEXT, binding TEXT NOT NULL, epoch INTEGER NOT NULL, PRIMARY KEY(tenant,id), UNIQUE(tenant,nonce))")
+                self.db.execute("INSERT OR IGNORE INTO state VALUES(1,?,0,0,0)", (policy.encoding,))
+                require(self.db.execute("SELECT policy FROM state WHERE singleton=1").fetchone()[0] == policy.encoding, "policy_replacement_forbidden")
+        except BaseException:
+            self.db.close()
+            raise
 
     @contextmanager
     def tx(self):
@@ -254,7 +259,7 @@ class State:
             epoch, clock, faults = self.snapshot()
             require(now >= clock and epoch < MAX_TIME, "clock_or_epoch_invalid")
             self.db.execute("INSERT INTO faults VALUES(?,?) ON CONFLICT(node) DO UPDATE SET permanent=max(permanent,excluded.permanent)", (node,int(permanent)))
-            self.db.execute("UPDATE state SET epoch=?,clock=? WHERE singleton=1",(epoch+1,now))
+            self.db.execute("UPDATE state SET epoch=?,clock=?,epoch_since=? WHERE singleton=1",(epoch+1,now,now))
             return epoch+1
 
     def reserve(self, raw, trusted_evidence, *, now):
@@ -265,7 +270,8 @@ class State:
                 if now < clock:
                     return {"allowed":False,"reason":"clock_rollback","epoch":epoch}
                 self.db.execute("UPDATE state SET clock=? WHERE singleton=1",(now,))
-                decision = self.policy.evaluate(q,trusted_evidence,faults,now,epoch)
+                epoch_since = self.db.execute("SELECT epoch_since FROM state WHERE singleton=1").fetchone()[0]
+                decision = self.policy.evaluate(q,trusted_evidence,faults,now,epoch,epoch_since=epoch_since)
                 if not decision["allowed"]:
                     return decision
                 rule = self.policy.rules[self.policy.key(q)]
@@ -277,7 +283,7 @@ class State:
                     return decision | {"allowed":False,"reason":"replay"}
                 if rule["effect"] == "release":
                     self.db.execute("DELETE FROM faults WHERE node=? AND permanent=0",(q["resource"],))
-                    self.db.execute("UPDATE state SET epoch=? WHERE singleton=1",(epoch+1,))
+                    self.db.execute("UPDATE state SET epoch=?,epoch_since=? WHERE singleton=1",(epoch+1,now))
                     return decision | {"reason":"quarantine_released","next_epoch":epoch+1}
                 return decision | {"reason":"reserved_not_executed"}
         except (Invalid, sqlite3.Error) as e:

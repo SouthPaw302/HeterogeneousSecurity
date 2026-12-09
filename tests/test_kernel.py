@@ -125,3 +125,28 @@ class KernelTests(unittest.TestCase):
             raw=copy.deepcopy(self.raw)
             raw["rules"].reverse()
             with self.assertRaises(Invalid): State(path,Policy(raw))
+
+    def test_recovery_requires_observations_since_epoch(self):
+        with tempfile.TemporaryDirectory() as d:
+            s=State(Path(d)/"s.db",self.p)
+            try:
+                s.quarantine("cipher",now=NOW)
+                q=req("recover",1,actor="recovery",action="release",resource="cipher")
+                self.assertFalse(s.reserve(q,evidence(self.raw,q,NOW-1),now=NOW)["allowed"])
+                self.assertTrue(s.reserve(q,evidence(self.raw,q,NOW),now=NOW)["allowed"])
+            finally: s.close()
+
+    def test_transitive_domain_overlap(self):
+        raw=copy.deepcopy(self.raw)
+        raw["nodes"].append(dict(id="shared_host",family="host",deps=[],domains=["shared_host"],properties=[],issuer=None))
+        for n in raw["nodes"]:
+            if n["id"] in ("admin_a","admin_b"): n["deps"].append("shared_host")
+        p=Policy(raw)
+        self.assertFalse(p.evaluate(self.q,evidence(raw,self.q),[],NOW,0)["allowed"])
+        self.assertIn("approve_b",p.disabled(["shared_host"]))
+
+    def test_evidence_cannot_self_assert_verified(self):
+        self.assertFalse(self.decide(ev=[self.ev[0]|{"verified":True}])["allowed"])
+
+    def test_health_evidence_not_substitutable(self):
+        self.assertFalse(self.decide(ev=[e for e in self.ev if e["mechanism"] not in ("tls","alternate")])["allowed"])
