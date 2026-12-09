@@ -22,4 +22,4 @@ A local deterministic policy kernel and collapse harness. Define an operation, i
 Existing reverse proxies and WAFs, policy engines, standardized PQC libraries, crypto inventories, sandboxing and capability controls, independently administered evidence stores, threshold protocols and information-theoretic authentication. Verify current versions, licensing, assumptions, benchmarks and integration constraints before selection.
 
 ## Current status
-Stage 0 documentation initialized. Prior portfolio review identified candidates but no code has been imported, no external library selected and no experimental security result established.
+Stage 0 complete. Stage 1 screening and initial external comparison recorded in [the research report](research/PHASE1_REPORT.md). Provenance/rights and transitive dependency clearance, release pinning and benchmarks are open integration gates. Stage 2 may begin with original dependency-light reference code; see [engineering handoff](research/PHASE2_HANDOFF.md). No imported code, validated security result or commercial pilot yet.
