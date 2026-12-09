@@ -50,8 +50,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if not decision["allowed"]:
                 return self.answer(403,{"ok":False,"status":"policy_denied"})
             # Reservation is burned on uncertain delivery; no automatic retry or downgrade.
-            result=send(self.server.origin_path,grant_envelope(q,self.server.keys[q["tenant"]]["origin"]))
-            require(result=={"ok":True,"status":"synthetic_effect_committed","id":q["id"]},"origin_denied")
+            result=self.server.execute_reserved(q,envelope)
             return self.answer(200,result)
         except (Invalid,ValueError,TypeError,OverflowError,OSError,sqlite3.Error):
             return self.answer(503,{"ok":False,"status":"effect_unconfirmed"})
@@ -62,6 +61,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 class Gateway(http.server.HTTPServer):
     """Intentionally single-threaded, bounded local proof, not an Internet server."""
+    def execute_reserved(self,q,envelope):
+        result=send(self.origin_path,grant_envelope(q,self.keys[q["tenant"]]["origin"]))
+        require(result=={"ok":True,"status":"synthetic_effect_committed","id":q["id"]},"origin_denied")
+        return result
     def observe_request(self,envelope,now):
         return observe(envelope,self.keys,now)
     def __init__(self,keys,db_path,origin_path,clock,policy=None):
