@@ -40,7 +40,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             raw=self.rfile.read(length)
             require(len(raw)==length,"short_body")
             envelope=decode(raw)
-            q,ev=observe(envelope,self.server.keys,self.server.clock())
+            q,ev=self.server.observe_request(envelope,self.server.clock())
         except (Invalid,ValueError,TypeError,OverflowError,OSError):
             return self.answer(403,{"ok":False,"status":"request_denied"})
         try:
@@ -62,6 +62,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 class Gateway(http.server.HTTPServer):
     """Intentionally single-threaded, bounded local proof, not an Internet server."""
+    def observe_request(self,envelope,now):
+        return observe(envelope,self.keys,now)
     def __init__(self,keys,db_path,origin_path,clock,policy=None):
         self.keys=validate_keys(keys); self.db_path=db_path; self.origin_path=origin_path
         self.clock=clock; self.policy=policy or build()
