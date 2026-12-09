@@ -8,7 +8,7 @@ import time
 from hs_kernel.kernel import State,canonical,exact,request,require,Invalid
 from hs_gateway.origin import apply as commit_effect
 from hs_gateway.protocol import grant_envelope
-from .protocol import LIMIT,encode,decode,vote,receipt
+from .protocol import LIMIT,DOMAINS,encode,decode,vote,receipt
 from .policy import build,check_bundle
 
 def now(): return int(time.time())
@@ -18,6 +18,20 @@ def exchange(path,value):
         sock.settimeout(2)
         sock.connect(path); sock.sendall(encode(value))
         with sock.makefile("rb") as f: return decode(f.readline(LIMIT+2))
+
+def collect_votes(paths,q,disabled):
+    votes=[]
+    for a in sorted(DOMAINS):
+        if "authority_"+a in disabled or DOMAINS[a] in disabled or a not in paths:continue
+        try: result=exchange(paths[a],{"request":q})
+        except OSError:continue
+        if result=={"ok":False}:continue
+        exact(result,"ok vote");require(result["ok"] is True,"authority_response")
+        exact(result["vote"],"body key_id signature")
+        exact(result["vote"]["body"],"request authority domain observed decision")
+        require(result["vote"]["body"]["authority"]==a,"authority_route_mismatch")
+        votes.append(result["vote"])
+    return votes
 
 class Handler(socketserver.StreamRequestHandler):
     def handle(self):
@@ -47,12 +61,25 @@ def authority_worker(path,ready,stop,authority,private,approved,decision):
         return {"ok":True,"vote":vote(q,authority,private,t,decision)}
     serve(path,ready,stop,process)
 
-def origin_worker(path,ready,stop,keys,registry,authorities,receipt_key,receipt_public,db_path):
+def origin_worker(path,ready,stop,keys,registry,authorities,receipt_key,receipt_public,db_path,paths):
     policy=build(registry,authorities,receipt_public)
     def process(value):
         exact(value,"envelope votes grant")
         t=now()
         q,ev,domains=check_bundle(value["envelope"],value["votes"],registry,authorities,policy,db_path,t)
+        # The origin has its own configured routes. A gateway cannot hide a reachable
+        # signed denial merely by omitting it from its forwarded bundle.
+        s=State(db_path,policy)
+        try:
+            with s.tx():
+                epoch,_,faults=s.snapshot()
+                require(q["epoch"]==epoch,"epoch_changed")
+                disabled=policy.disabled(faults)
+        finally:s.close()
+        own_votes=collect_votes(paths,q,disabled)
+        t=now()
+        q,ev,own_domains=check_bundle(value["envelope"],own_votes,registry,authorities,policy,db_path,t)
+        require(domains==own_domains,"authority_view_changed")
         # Independently evaluate actual signed evidence, not a gateway-supplied boolean.
         s=State(db_path,policy)
         try:

@@ -72,7 +72,7 @@ class ProcessTests(unittest.TestCase):
             self.workers[a]=p;self.addCleanup(p.close)
     def start_origin(self):
         p=Process(self.origin,origin_worker,{t:k["origin"] for t,k in self.keys.items()},
-                  self.registry,self.apub,self.rpriv,self.rpub,self.db).start()
+                  self.registry,self.apub,self.rpriv,self.rpub,self.db,self.paths).start()
         self.addCleanup(p.close);return p
     def http(self,env=None):
         with serving(self.g):return post(self.g.server_port,self.env if env is None else env)
@@ -87,8 +87,8 @@ class ProcessTests(unittest.TestCase):
     def update_request(self,epoch):
         self.q=make_request("alpha",epoch,now());self.env=envelope(self.q,self.private)
     def test_real_separate_process_effect_receipt(self):
-        self.start("a","c","d");o=self.start_origin()
-        self.assertEqual(len({os.getpid(),o.proc.pid,*[p.proc.pid for p in self.workers.values()]}),5)
+        self.start("a","b","c","d");o=self.start_origin()
+        self.assertEqual(len({os.getpid(),o.proc.pid,*[p.proc.pid for p in self.workers.values()]}),6)
         with serving(self.g):
             status,body=post(self.g.server_port,self.env)
             self.assertEqual(status,200)
@@ -146,3 +146,27 @@ class ProcessTests(unittest.TestCase):
         code,body=self.http();self.assertEqual(code,200)
         r=copy.deepcopy(body["receipt"]);r["body"]["status"]="invented"
         with self.assertRaises(Invalid):verify_receipt(self.q,r,self.rpub,now())
+
+    def test_origin_rechecks_omitted_signed_denial(self):
+        self.start("a","c","d",deny="a");self.start_origin()
+        votes=[v for v in self.g.collect(self.q) if v["body"]["authority"]!="a"]
+        grant=grant_envelope(self.q,self.keys["alpha"]["origin"])["grant"]
+        # Model a gateway that omits a reachable signed denial and reserves anyway.
+        q,ev,_=check_bundle(self.env,votes,self.g.registry,self.apub,self.g.policy,self.db,now())
+        s=State(self.db,self.g.policy)
+        try:self.assertTrue(s.reserve(q,ev,now=now())["allowed"])
+        finally:s.close()
+        self.assertEqual(exchange(self.origin,{"envelope":self.env,"votes":votes,"grant":grant}),{"ok":False})
+        self.assertEqual(self.count(),0)
+
+    def test_origin_rejects_tampered_client_signatures(self):
+        self.start("a","c");self.start_origin()
+        votes=self.g.collect(self.q)
+        q,ev,_=check_bundle(self.env,votes,self.g.registry,self.apub,self.g.policy,self.db,now())
+        s=State(self.db,self.g.policy)
+        try:self.assertTrue(s.reserve(q,ev,now=now())["allowed"])
+        finally:s.close()
+        bad=copy.deepcopy(self.env);bad["signatures"][0]["signature"]="invalid"
+        grant=grant_envelope(q,self.keys["alpha"]["origin"])["grant"]
+        self.assertEqual(exchange(self.origin,{"envelope":bad,"votes":votes,"grant":grant}),{"ok":False})
+        self.assertEqual(self.count(),0)

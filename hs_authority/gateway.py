@@ -5,7 +5,7 @@ from hs_gateway.gateway import Gateway
 from hs_gateway.protocol import grant_envelope
 from .policy import build,check_bundle
 from .protocol import DOMAINS,verify_receipt
-from .services import exchange
+from .services import exchange,collect_votes
 
 class AuthorityGateway(Gateway):
     def __init__(self,keys,registry,authorities,receipt_public,paths,db_path,origin_path,clock):
@@ -21,17 +21,7 @@ class AuthorityGateway(Gateway):
                 disabled=self.policy.disabled(faults)
                 require("custody_quorum" not in disabled,"authority_layer_unavailable")
         finally:s.close()
-        votes=[]
-        for a in sorted(DOMAINS):
-            if "authority_"+a in disabled or DOMAINS[a] in disabled or a not in self.paths:continue
-            try: result=exchange(self.paths[a],{"request":q})
-            except OSError:continue
-            # Refusal/no approval from an available service cannot be treated as a positive vote.
-            if result=={"ok":False}: continue
-            exact(result,"ok vote");require(result["ok"] is True,"authority_response")
-            require(result["vote"]["body"]["authority"]==a,"authority_route_mismatch")
-            votes.append(result["vote"])
-        return votes
+        return collect_votes(self.paths,q,disabled)
     def observe_request(self,envelope,now):
         # Verify the endpoint before contacting approval services.
         from hs_crypto.policy import observe as observe5
