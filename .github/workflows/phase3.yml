@@ -13,7 +13,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest discover -s tests -v
+      - run: |
+          python3 -m unittest discover -s tests -p 'test_kernel.py' -v
+          python3 -m unittest discover -s tests -p 'test_lab.py' -v
       - run: python3 -m hs_kernel.benchmark > phase2-result.json
       - run: python3 -m hs_lab.targeted > targeted.json
       - run: python3 -c 'import json; x=json.load(open("targeted.json")); x.pop("rows"); print(json.dumps(x,indent=2))'

@@ -19,7 +19,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m venv .venv
-      - run: .venv/bin/python -m pip install --only-binary=:all: -r requirements-phase5.txt
+      - run: >-
+          .venv/bin/python -m pip install --only-binary=:all: -r requirements-phase5.txt
       - run: .venv/bin/python -c 'import cryptography; from cryptography.hazmat.backends.openssl.backend import backend; print(cryptography.__version__, backend.openssl_version_text())'
       - run: .venv/bin/python -m pip freeze
       - run: .venv/bin/python -m unittest discover -s tests -v
