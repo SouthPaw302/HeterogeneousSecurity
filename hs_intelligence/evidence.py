@@ -29,7 +29,7 @@ class EvidenceEvaluator:
             require(bool(domains), "unknown_domains")
             self._registry[source] = (features, domains)
 
-    def evaluate(self, batch, *, epoch, start, end, now, compromised, model):
+    def resolve(self, batch, *, epoch, start, end, now, compromised):
         # Context is trusted input, not embedded self-asserted report metadata.
         for n in (epoch, start, end, now):
             number(n)
@@ -93,8 +93,17 @@ class EvidenceEvaluator:
                       disposition="classified" if ready else "abstain",
                       label=None, authority="advisory_only",
                       proposal="no_change")
-        if ready:
-            label, _ = model.predict(tuple(signals[f]["value"] for f in FEATURES))
-            require(label in LABELS, "invalid_model_label")
-            result["label"] = label
         return result
+
+    def evaluate(self, batch, *, epoch, start, end, now, compromised, model):
+        return classify_resolved(self.resolve(batch, epoch=epoch, start=start,
+                                  end=end, now=now, compromised=compromised), model)
+
+
+def classify_resolved(result, model):
+    """Trusted caller only; no authority or policy effects."""
+    if result["disposition"] == "classified":
+        label, _ = model.predict(tuple(result["features"][f]["value"] for f in FEATURES))
+        require(label in LABELS, "invalid_model_label")
+        return result | {"label": label}
+    return result
