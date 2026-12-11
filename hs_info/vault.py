@@ -35,7 +35,7 @@ def recover(packets,tenant,bundle,dealer_key):
         require(body["tenant"]==tenant and body["bundle"]==bundle and type(body["threshold"]) is int and body["threshold"]==K,"share_scope")
         require(body["custody"]==CUSTODY[i] and CUSTODY[i] not in domains,"shared_custody")
         require(type(body["share"]) is str and len(body["share"])==32,"share_length")
-        require(type(packet["tag"]) is str and len(packet["tag"])==64,"tag_length")
+        require(type(packet["tag"]) is str and len(packet["tag"])==64 and all(c in "0123456789abcdef" for c in packet["tag"]),"tag_encoding")
         require(hmac.compare_digest(packet["tag"],_tag(body,dealer_key)),"share_authentication")
         try:share=bytes.fromhex(body["share"])
         except ValueError as e:raise Invalid("share_encoding") from e

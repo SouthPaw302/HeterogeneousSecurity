@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 from Crypto.Protocol.SecretSharing import Shamir
 from hs_kernel.kernel import Invalid
@@ -35,6 +36,12 @@ class PadTests(unittest.TestCase):
         self.assertEqual(self.s.stats()["remaining"],0)
         with self.assertRaises(Invalid):self.s.seal(b"x")
         self.assertEqual(self.s.open_once(p),b"x"*480)
+    def test_failed_reservation_does_not_advance_cursor(self):
+        before=self.s.stats()
+        for message in (b"",b"x"*1025,b"x"*481):
+            with self.assertRaises(Invalid):self.s.seal(message)
+        self.assertEqual(self.s.stats(),before)
+        self.assertEqual(self.s.open_once(self.s.seal(b"valid")),b"valid")
     def test_tampered_tag_burns_range(self):
         p=self.s.seal(b"abc")
         with self.assertRaises(Invalid):self.s.open_once(p|{"tag":"0"*64})
@@ -79,7 +86,7 @@ class PadTests(unittest.TestCase):
         code="import os,sys; from hs_info.pad import PadSession; s=PadSession(sys.argv[1],'alpha','outbound',256); s.seal(b'crash'); os._exit(9)"
         r=subprocess.run([sys.executable,"-c",code,str(path)],timeout=10)
         self.assertEqual(r.returncode,9)
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db:
             self.assertEqual(db.execute("SELECT cursor FROM state").fetchone()[0],37)
             self.assertEqual(db.execute("SELECT status FROM allocations").fetchone()[0],"reserved")
         with self.assertRaises(Invalid):PadSession(path,"alpha","outbound",256)
@@ -122,6 +129,11 @@ class VaultTests(unittest.TestCase):
         with self.assertRaises(Invalid):recover(bad,"alpha",self.bundle,self.key)
         # Negative control: library interpolation alone may silently return wrong secret.
         self.assertNotEqual(Shamir.combine([(p["body"]["index"],bytes.fromhex(p["body"]["share"])) for p in bad]),self.secret)
+    def test_malformed_share_tag_fails_closed(self):
+        combo=[self.p[i] for i in (0,2,3)]
+        for tag in ("é"*64,"!"*64,"A"*64,None):
+            bad=copy.deepcopy(combo);bad[0]["tag"]=tag
+            with self.assertRaises(Invalid):recover(bad,"alpha",self.bundle,self.key)
     def test_mixed_bundle(self):
         other=split(self.secret,"alpha","other",self.key)
         with self.assertRaises(Invalid):recover([self.p[0],self.p[2],other[3]],"alpha",self.bundle,self.key)
