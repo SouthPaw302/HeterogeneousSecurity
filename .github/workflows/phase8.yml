@@ -1,7 +1,7 @@
-name: Phase 8 adaptive intelligence
+name: Phase 8 and 9 research verification
 on:
   push:
-    branches: ['phase8/**']
+    branches: ['phase8/**', 'phase9/**']
   pull_request:
     branches: ['phase7/**']
 permissions:
@@ -26,3 +26,5 @@ jobs:
       - run: .venv/bin/python -m hs_info.theory
       - run: .venv/bin/python -m hs_kernel.benchmark > phase2-result.json
       - run: .venv/bin/python -m hs_lab.targeted > targeted.json
+
+      - run: .venv/bin/python -m hs_fabric.benchmark
