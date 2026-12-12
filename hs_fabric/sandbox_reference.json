@@ -1,0 +1,9 @@
+{
+  "artifact_sha256": "37b87d947ffa7040aaa53c9f5b5407b9d95fc01dab5f9a65c4aa2084eaedf329",
+  "cases": 54,
+  "node_version": "v22.16.0",
+  "parent_revision": "531b083ad4beaa5542380a7fd61f58a05705c9fd",
+  "run": "sandbox-qualification",
+  "scope": "sandbox uncommitted portable worker",
+  "worker_sha256": "da9838287c430fa523610cfb81559a56002cf4364bc6954d4138ce8a2688e3c4"
+}

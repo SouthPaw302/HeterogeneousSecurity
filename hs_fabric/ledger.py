@@ -176,3 +176,14 @@ class RunLedger:
                                    (run_id, job_id)).fetchone()
             require(row is not None, "unknown_job")
             return None if row[0] is None else json.loads(row[0])
+
+    def checkpoint_state(self):
+        """One consistent trusted local export; does not enforce external verification."""
+        with self._tx():
+            clock = self._clock()
+            runs = [list(row) for row in self._db.execute(
+                "SELECT id,revision,issued,deadline,closed FROM runs ORDER BY id")]
+            slots = [list(row) for row in self._db.execute(
+                "SELECT run,id,ordinal,lease,status,receipt FROM slots ORDER BY run,ordinal")]
+            return dict(schema="hs.fabric.checkpoint.v1",binding=self._keys.binding,
+                        clock=clock,runs=runs,slots=slots)

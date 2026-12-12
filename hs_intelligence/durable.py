@@ -159,3 +159,12 @@ class DurableIngestion:
         return classify_resolved(result, model) | dict(
             authenticated_reports=len(rows), durable_acceptance=True,
             registry_generation=self._auth._generation, audience=self._auth._audience)
+
+    def checkpoint_state(self):
+        """Consistent local export for an explicitly invoked external witness."""
+        with self._tx():
+            epoch, clock, quarantine = self._state()
+            streams = [list(row) for row in self._db.execute(
+                "SELECT source,feature,seq,end_time FROM stream ORDER BY source,feature")]
+            return dict(schema="hs.evidence.checkpoint.v1",binding=self._binding,
+                        epoch=epoch,clock=clock,quarantine=quarantine,streams=streams)
