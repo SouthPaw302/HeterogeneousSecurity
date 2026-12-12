@@ -1,7 +1,7 @@
 name: Phase 8 and 9 research verification
 on:
   push:
-    branches: ['phase8/**', 'phase9/**', 'phase10/**']
+    branches: ['phase8/**', 'phase9/**', 'phase10/**', 'phase11/**']
   pull_request:
     branches: ['phase7/**']
 permissions:
@@ -31,3 +31,4 @@ jobs:
       - run: .venv/bin/python -m hs_fabric.resource_benchmark
       - run: .venv/bin/python -m hs_console.pilot
       - run: node --check hs_console/app.js
+      - run: .venv/bin/python -m hs_release
