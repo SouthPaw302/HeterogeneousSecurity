@@ -28,3 +28,4 @@ jobs:
       - run: .venv/bin/python -m hs_lab.targeted > targeted.json
 
       - run: .venv/bin/python -m hs_fabric.benchmark
+      - run: .venv/bin/python -m hs_fabric.resource_benchmark

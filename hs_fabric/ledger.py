@@ -72,12 +72,23 @@ class RunLedger:
         require(row is not None, "unknown_run")
         return row
 
-    def admit(self, jobs, *, now, deadline, budget=MAX_JOBS):
+    def admit(self, jobs, *, now, deadline, budget=MAX_JOBS, selected_ids=None):
         number(now)
         number(deadline)
         require(0 < deadline - now <= 300, "lease_duration")
         admitted, deferred = plan(jobs, self._keys.keys, budget=budget)
-        first = (admitted + deferred)[0]
+        all_jobs = admitted + deferred
+        if selected_ids is None:
+            selected = {j["id"] for j in admitted}
+        else:
+            require(type(selected_ids) is list and len(selected_ids) <= budget,
+                    "selection_budget")
+            for key in selected_ids:
+                ident(key)
+            selected = set(selected_ids)
+            require(len(selected) == len(selected_ids) and
+                    selected <= {j["id"] for j in all_jobs}, "selection_scope")
+        first = all_jobs[0]
         run_id = first["run"]
         with self._tx():
             self._advance(now)
@@ -88,9 +99,9 @@ class RunLedger:
             self._db.execute("INSERT INTO runs VALUES(?,?,?,?,0)",
                              (run_id, first["revision"], now, deadline))
             assigned = []
-            for i, j in enumerate(admitted + deferred):
+            for i, j in enumerate(all_jobs):
                 l = lease(dict(job=j, issued=now, deadline=deadline))
-                status = "pending" if i < len(admitted) else "deferred"
+                status = "pending" if j["id"] in selected else "deferred"
                 self._db.execute("INSERT INTO slots VALUES(?,?,?,?,?,NULL)",
                                  (run_id, j["id"], i, canonical(l), status))
                 if status == "pending":
