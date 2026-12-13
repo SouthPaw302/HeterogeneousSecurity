@@ -61,7 +61,7 @@ def authority_worker(path,ready,stop,authority,private,approved,decision):
         return {"ok":True,"vote":vote(q,authority,private,t,decision)}
     serve(path,ready,stop,process)
 
-def origin_worker(path,ready,stop,keys,registry,authorities,receipt_key,receipt_public,db_path,paths):
+def origin_worker(path,ready,stop,keys,registry,authorities,receipt_key,receipt_public,db_path,paths,guard=None):
     policy=build(registry,authorities,receipt_public)
     def process(value):
         exact(value,"envelope votes grant")
@@ -89,7 +89,7 @@ def origin_worker(path,ready,stop,keys,registry,authorities,receipt_key,receipt_
                 require(s.policy.evaluate(q,ev,faults,t,epoch,epoch_since=since)["allowed"],"origin_policy_denied")
         finally:s.close()
         # Phase 4 origin atomically rechecks epoch, reservation, fault status, and expiry.
-        result=commit_effect({"request":q,"grant":value["grant"]},keys,db_path,policy,now())
+        result=commit_effect({"request":q,"grant":value["grant"]},keys,db_path,policy,now(),guard=guard)
         require(result=={"ok":True,"status":"synthetic_effect_committed","id":q["id"]},"commit_failed")
         return result|{"receipt":receipt(q,receipt_key,now(),domains)}
     serve(path,ready,stop,process)

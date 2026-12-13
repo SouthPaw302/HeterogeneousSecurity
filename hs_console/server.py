@@ -4,6 +4,7 @@ import http.server
 import json
 import secrets
 from pathlib import Path
+from hs_release.assessment import GATES
 
 TENANTS = ('alpha', 'beta')
 FIELDS = ('attempts','expected_denials','observed_denials','committed','unexpected','elapsed_ms')
@@ -59,7 +60,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if self.path in ('/','/app.js','/style.css'):
             name,mime = {'/':('index.html','text/html; charset=utf-8'),'/app.js':('app.js','text/javascript; charset=utf-8'),'/style.css':('style.css','text/css; charset=utf-8')}[self.path]
             return self.answer(200,(ROOT/name).read_bytes(),mime)
-        if self.path != '/api/snapshot':
+        if self.path not in ('/api/snapshot','/api/readiness'):
             return self.answer(404,{'error':'not_found'})
         headers = self.headers.get_all('Authorization') or []
         if len(headers)!=1 or not headers[0].startswith('Bearer ') or len(headers[0])!=71 or not headers[0].isascii():
@@ -71,6 +72,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 tenant = name
         if tenant is None:
             return self.answer(401,{'error':'unauthorized'})
+        if self.path == '/api/readiness':
+            return self.answer(200,dict(tenant=tenant,scope='qualification_checklist',
+                gates=[dict(id=k,requirement=v,status='open') for k,v in GATES],
+                independent_assessment=False,commercial_ready=False,
+                deployment_authorized=False,policy_mutation=False))
         return self.answer(200,dict(tenant=tenant,scope='synthetic_pilot',metrics=self.server.rows[tenant],production_ready=False,independent_authority=False,policy_mutation=False))
 
     def do_POST(self):

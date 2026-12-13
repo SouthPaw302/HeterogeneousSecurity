@@ -1,0 +1,3 @@
+# Steps 12–15 status addendum
+
+See [integration design](PRODUCT_12_15.md) and [operator runbook](PRODUCT_OPERATOR_RUNBOOK.md). This consolidated revision also adds a token-scoped, read-only readiness endpoint and dashboard checklist with all external commercial gates explicitly open. Two additional console tests are included: 253 total tests expected per runner (243 prior + 4 policy + 4 integrated + 2 console). The four pure policy tests are locally verified; hosted integration, inventory and UI endpoint tests remain pending until actual logs. No browser visual qualification, external reviewer, actual provider qualification or real customer data. No production release.

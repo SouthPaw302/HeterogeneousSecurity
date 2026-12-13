@@ -7,7 +7,7 @@ import sqlite3
 from hs_kernel.kernel import State,canonical,request,exact,require,Invalid
 from .protocol import MAX_FRAME,decode,encode,verify
 
-def apply(raw,keys,db_path,policy,now):
+def apply(raw,keys,db_path,policy,now,guard=None):
     exact(raw,"request grant")
     q=request(raw["request"])
     require(q["tenant"] in keys,"unknown_tenant")
@@ -27,6 +27,8 @@ def apply(raw,keys,db_path,policy,now):
                             for combo in itertools.combinations(live,g["minimum"])),"origin_fault")
             row=s.db.execute("SELECT binding,epoch,nonce FROM reservations WHERE tenant=? AND id=?",(q["tenant"],q["id"])).fetchone()
             require(row==(canonical(q),epoch,q["nonce"]),"reservation_missing")
+            if guard is not None:
+                require(guard(q) is True,"origin_product_guard")
             s.db.execute("CREATE TABLE IF NOT EXISTS effects(tenant TEXT NOT NULL,id TEXT NOT NULL,nonce TEXT NOT NULL,value TEXT NOT NULL,PRIMARY KEY(tenant,id),UNIQUE(tenant,nonce))")
             s.db.execute("INSERT INTO effects VALUES(?,?,?,?)",(q["tenant"],q["id"],q["nonce"],q["params"]["value"]))
             s.db.execute("UPDATE state SET clock=? WHERE singleton=1",(now,))
