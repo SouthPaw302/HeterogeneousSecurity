@@ -51,6 +51,17 @@ def _source(path):
     return path
 
 
+@contextmanager
+def _open_regular(path):
+    """Hold a regular-file descriptor; static ancestors must be trusted."""
+    p=_source(path)
+    flags=os.O_RDONLY | getattr(os,"O_NOFOLLOW",0) | getattr(os,"O_NONBLOCK",0) | getattr(os,"O_BINARY",0)
+    fd=os.open(p,flags)
+    with os.fdopen(fd,"rb") as f:
+        _require(stat.S_ISREG(os.fstat(f.fileno()).st_mode),"regular_file_required")
+        yield f
+
+
 def _destination(path):
     path = _path(path)
     _require(path.parent.is_dir() and not path.exists(), 'fresh_destination_required')
@@ -71,7 +82,7 @@ def _stage(parent):
 def _digest(path):
     sha = hashlib.sha256()
     size = 0
-    with path.open('rb') as f:
+    with _open_regular(path) as f:
         for chunk in iter(lambda:f.read(CHUNK), b''):
             sha.update(chunk); size += len(chunk)
     return sha.hexdigest(), size
@@ -106,29 +117,62 @@ def _check_receipt(value):
              'invalid_receipt')
 
 
+MAX_JSON_BYTES = 16384
+
+def _strict_pairs(rows):
+    out = {}
+    for key, value in rows:
+        _require(key not in out, "duplicate_json_member")
+        out[key] = value
+    return out
+
+def _bad_number(_):
+    raise VaultError("invalid_json_number")
+
+def parse_json(raw):
+    _require(type(raw) is bytes and 0 < len(raw) <= MAX_JSON_BYTES, "json_budget")
+    try:
+        value=json.loads(raw.decode("ascii"), object_pairs_hook=_strict_pairs,
+                         parse_float=_bad_number, parse_constant=_bad_number)
+    except RecursionError as exc:
+        raise VaultError("json_depth") from exc
+    pending=[(value,0)]
+    while pending:
+        node,depth=pending.pop()
+        _require(depth<=8,"json_depth")
+        if type(node) is dict: pending.extend((v,depth+1) for v in node.values())
+        elif type(node) is list: pending.extend((v,depth+1) for v in node)
+    return value
+
+def read_json(path):
+    with _open_regular(path) as f:
+        return parse_json(f.read(MAX_JSON_BYTES + 1))
+
 class AgeVault:
     def __init__(self, bin_dir, *, timeout=1800):
         self.timeout=timeout
         base=_path(bin_dir)
         self.tools={name:_source(base/(name+('.exe' if os.name=='nt' else '')))
                     for name in ('age','age-inspect','age-keygen')}
-        version=self._call('age',['--version']).stdout.decode('ascii').strip()
-        _require(version==VERSION,'age_version_mismatch')
+        for name in self.tools:
+            version=self._call(name,['--version']).stdout.decode('ascii').strip()
+            _require(version==VERSION,'age_version_mismatch')
 
     def _call(self, name, args, *, stdin=None, stdout=subprocess.PIPE):
         try:
             p=subprocess.run([str(self.tools[name]), *map(str,args)],
                              stdin=stdin or subprocess.DEVNULL, stdout=stdout,
-                             stderr=subprocess.PIPE, check=False, timeout=self.timeout)
+                             stderr=subprocess.DEVNULL, check=False, timeout=self.timeout)
         except (OSError,subprocess.TimeoutExpired) as e:
             raise VaultError(name+'_unavailable') from e
         _require(p.returncode==0,name+'_failed')
         return p
 
     def inspect(self, ciphertext):
+        """Inspect framing and algorithm metadata, not authenticated payload integrity."""
         path=_source(ciphertext)
         try:
-            with path.open('rb') as source:
+            with _open_regular(path) as source:
                 result=json.loads(self._call('age-inspect',['--json'],stdin=source).stdout)
         except (ValueError,UnicodeError) as e:
             raise VaultError('invalid_age_metadata') from e
@@ -137,7 +181,7 @@ class AgeVault:
                  and result.get('stanza_types')==[ALGORITHM],'not_single_native_hybrid_ciphertext')
         return result
 
-    def _identity(self, identity):
+    def _identity_details(self, identity):
         path=_source(identity)
         _require(path.stat().st_size<=16384,'identity_size')
         if os.name=='posix':
@@ -152,13 +196,16 @@ class AgeVault:
                  'single_native_hybrid_identity_required')
         output=self._call('age-keygen',['-y',path]).stdout.decode('ascii').strip()
         _recipient(output)
-        return path
+        return path, output
+
+    def _identity(self, identity):
+        return self._identity_details(identity)[0]
 
     def seal(self, source, destination, recipient):
         """Encrypt one regular file to a new opaque destination; return ciphertext receipt."""
         src=_source(source); dst=_destination(destination); recipient=_recipient(recipient)
         with _stage(dst.parent) as stage:
-            with src.open('rb') as input_file, stage.open('wb') as output:
+            with _open_regular(src) as input_file, stage.open('wb') as output:
                 self._call('age',['-r',recipient],stdin=input_file,stdout=output)
                 output.flush(); os.fsync(output.fileno())
             self.inspect(stage)
@@ -177,7 +224,7 @@ class AgeVault:
         # the remote source, and partial input never reaches the public output.
         with _stage(dst.parent) as encrypted, _stage(dst.parent) as plain:
             sha=hashlib.sha256(); size=0
-            with src.open('rb') as f, encrypted.open('wb') as g:
+            with _open_regular(src) as f, encrypted.open('wb') as g:
                 for chunk in iter(lambda:f.read(CHUNK), b''):
                     size+=len(chunk)
                     _require(size<=receipt['ciphertext_bytes'],'ciphertext_size_mismatch')
@@ -208,7 +255,7 @@ def main():
         if a.command=='seal':
             result=v.seal(a.source,a.destination,a.recipient)
         elif a.command=='restore':
-            result=v.restore(a.ciphertext,a.destination,a.identity,json.loads(_source(a.receipt).read_text()),plaintext_sha256=a.plaintext_sha256)
+            result=v.restore(a.ciphertext,a.destination,a.identity,read_json(a.receipt),plaintext_sha256=a.plaintext_sha256)
         else: result=v.inspect(a.ciphertext)
         print(json.dumps(result,sort_keys=True))
     except (OSError,ValueError) as e:
