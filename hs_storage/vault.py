@@ -88,12 +88,53 @@ def _digest(path):
     return sha.hexdigest(), size
 
 
+def _rename_noreplace(stage, destination):
+    """Use the kernel's atomic no-replace rename (Android 11+ / Linux).
+
+    No copy, check-then-rename, chmod workaround or overwrite fallback.
+    The source remains staged if the primitive fails. As elsewhere in this
+    module, directories are chosen and controlled by the local operator.
+    """
+    import ctypes
+    import sys
+    _require(sys.platform in ("linux", "android") or hasattr(sys, "getandroidapilevel"),
+             "atomic_publish_unqualified_platform")
+    try:
+        renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+    except (AttributeError, OSError) as exc:
+        raise VaultError("atomic_noreplace_unavailable") from exc
+    renameat2.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int,
+                          ctypes.c_char_p, ctypes.c_uint)
+    renameat2.restype = ctypes.c_int
+    source, dest = Path(stage), Path(destination)
+    oldname, newname = os.fsencode(source.name), os.fsencode(dest.name)
+    _require(b"\0" not in oldname and b"\0" not in newname, "invalid_publish_name")
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0)
+    oldfd = os.open(source.parent, flags)
+    try:
+        newfd = os.open(dest.parent, flags)
+        try:
+            # Linux and Bionic RENAME_NOREPLACE = 1. No userspace existence race.
+            if renameat2(oldfd, oldname, newfd, newname, 1):
+                error = ctypes.get_errno()
+                raise OSError(error, os.strerror(error))
+        finally:
+            os.close(newfd)
+    finally:
+        os.close(oldfd)
+
+
 def _publish(stage, destination):
-    # Hardlink is atomic and never replaces an existing object. Fail closed on
-    # filesystems without hardlinks. Stage is private, same filesystem.
+    # Both hardlink and renameat2(NOREPLACE) publish atomically without replacing
+    # an existing object. Stage is private, same filesystem. Android's Python
+    # omits os.link; never fall back to ordinary rename or copy.
     with stage.open('rb') as f:
         os.fsync(f.fileno())
-    os.link(stage, destination)
+    link = getattr(os, "link", None)
+    if link is None:
+        _rename_noreplace(stage, destination)
+    else:
+        link(stage, destination)
 
 
 def _recipient(value):
