@@ -1,0 +1,105 @@
+
+--- signed-vault-tests-before-depth-fix.log ---
+test_both_signatures_required_and_ordered (test_signed_vault.SignedVaultTests.test_both_signatures_required_and_ordered) ... ok
+test_ciphertext_and_key_fifo_and_link_rejected (test_signed_vault.SignedVaultTests.test_ciphertext_and_key_fifo_and_link_rejected) ... ok
+test_custody_and_pin_separation (test_signed_vault.SignedVaultTests.test_custody_and_pin_separation) ... ok
+test_duplicate_receipt_cli_rejected (test_signed_vault.SignedVaultTests.test_duplicate_receipt_cli_rejected) ... ok
+test_fresh_second_challenge_before_publication (test_signed_vault.SignedVaultTests.test_fresh_second_challenge_before_publication) ... ok
+test_malformed_receipt_json (test_signed_vault.SignedVaultTests.test_malformed_receipt_json) ... ok
+test_no_overwrite_and_mutated_ciphertext (test_signed_vault.SignedVaultTests.test_no_overwrite_and_mutated_ciphertext) ... ok
+test_plaintext_digest_mismatch_fails_closed (test_signed_vault.SignedVaultTests.test_plaintext_digest_mismatch_fails_closed) ... ok
+test_project_object_generation_scope (test_signed_vault.SignedVaultTests.test_project_object_generation_scope) ... ok
+test_real_signed_roundtrip (test_signed_vault.SignedVaultTests.test_real_signed_roundtrip) ... ok
+test_recipient_binding (test_signed_vault.SignedVaultTests.test_recipient_binding) ... ok
+test_regular_descriptor_rejects_postcheck_fifo_and_symlink (test_signed_vault.SignedVaultTests.test_regular_descriptor_rejects_postcheck_fifo_and_symlink) ... ok
+test_rollback_and_fork (test_signed_vault.SignedVaultTests.test_rollback_and_fork) ... ok
+test_signed_field_mutations (test_signed_vault.SignedVaultTests.test_signed_field_mutations) ... ok
+test_signer_and_previous_scope_and_pin_shape (test_signed_vault.SignedVaultTests.test_signer_and_previous_scope_and_pin_shape) ... ok
+test_substituted_valid_ciphertext_fails (test_signed_vault.SignedVaultTests.test_substituted_valid_ciphertext_fails) ... ok
+test_verify_bounded_deep_and_oversized_envelope (test_signed_vault.SignedVaultTests.test_verify_bounded_deep_and_oversized_envelope) ... FAIL
+test_verify_latest_standalone_checks_owner_signatures (test_signed_vault.SignedVaultTests.test_verify_latest_standalone_checks_owner_signatures) ... ok
+test_witness_divergence_fails_closed (test_signed_vault.SignedVaultTests.test_witness_divergence_fails_closed) ... ok
+test_witness_replay_and_missing (test_signed_vault.SignedVaultTests.test_witness_replay_and_missing) ... ok
+test_witness_restart (test_signed_vault.SignedVaultTests.test_witness_restart) ... ok
+
+======================================================================
+FAIL: test_verify_bounded_deep_and_oversized_envelope (test_signed_vault.SignedVaultTests.test_verify_bounded_deep_and_oversized_envelope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "hs-review/tests/test_signed_vault.py", line 189, in test_verify_bounded_deep_and_oversized_envelope
+    with self.assertRaises(ValueError):parse_json(b"["*2000+b"]"*2000)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.839s
+
+FAILED (failures=1)
+
+--- signed-vault-tests-final.log ---
+test_both_signatures_required_and_ordered (test_signed_vault.SignedVaultTests.test_both_signatures_required_and_ordered) ... ok
+test_ciphertext_and_key_fifo_and_link_rejected (test_signed_vault.SignedVaultTests.test_ciphertext_and_key_fifo_and_link_rejected) ... ok
+test_custody_and_pin_separation (test_signed_vault.SignedVaultTests.test_custody_and_pin_separation) ... ok
+test_duplicate_receipt_cli_rejected (test_signed_vault.SignedVaultTests.test_duplicate_receipt_cli_rejected) ... ok
+test_fresh_second_challenge_before_publication (test_signed_vault.SignedVaultTests.test_fresh_second_challenge_before_publication) ... ok
+test_malformed_receipt_json (test_signed_vault.SignedVaultTests.test_malformed_receipt_json) ... ok
+test_no_overwrite_and_mutated_ciphertext (test_signed_vault.SignedVaultTests.test_no_overwrite_and_mutated_ciphertext) ... ok
+test_plaintext_digest_mismatch_fails_closed (test_signed_vault.SignedVaultTests.test_plaintext_digest_mismatch_fails_closed) ... ok
+test_project_object_generation_scope (test_signed_vault.SignedVaultTests.test_project_object_generation_scope) ... ok
+test_real_signed_roundtrip (test_signed_vault.SignedVaultTests.test_real_signed_roundtrip) ... ok
+test_recipient_binding (test_signed_vault.SignedVaultTests.test_recipient_binding) ... ok
+test_regular_descriptor_rejects_postcheck_fifo_and_symlink (test_signed_vault.SignedVaultTests.test_regular_descriptor_rejects_postcheck_fifo_and_symlink) ... ok
+test_rollback_and_fork (test_signed_vault.SignedVaultTests.test_rollback_and_fork) ... ok
+test_signed_field_mutations (test_signed_vault.SignedVaultTests.test_signed_field_mutations) ... ok
+test_signer_and_previous_scope_and_pin_shape (test_signed_vault.SignedVaultTests.test_signer_and_previous_scope_and_pin_shape) ... ok
+test_substituted_valid_ciphertext_fails (test_signed_vault.SignedVaultTests.test_substituted_valid_ciphertext_fails) ... ok
+test_verify_bounded_deep_and_oversized_envelope (test_signed_vault.SignedVaultTests.test_verify_bounded_deep_and_oversized_envelope) ... ok
+test_verify_latest_standalone_checks_owner_signatures (test_signed_vault.SignedVaultTests.test_verify_latest_standalone_checks_owner_signatures) ... ok
+test_witness_divergence_fails_closed (test_signed_vault.SignedVaultTests.test_witness_divergence_fails_closed) ... ok
+test_witness_replay_and_missing (test_signed_vault.SignedVaultTests.test_witness_replay_and_missing) ... ok
+test_witness_restart (test_signed_vault.SignedVaultTests.test_witness_restart) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.151s
+
+OK
+
+--- signed-vault-regression.log ---
+test_legacy_rejected (test_storage_pq.AgeStorageTests.test_legacy_rejected) ... ok
+test_no_overwrite (test_storage_pq.AgeStorageTests.test_no_overwrite) ... ok
+test_pq_roundtrip_and_official_interop (test_storage_pq.AgeStorageTests.test_pq_roundtrip_and_official_interop) ... ok
+test_symlink_and_malformed_recipient (test_storage_pq.AgeStorageTests.test_symlink_and_malformed_recipient) ... ok
+test_tamper_recomputed_receipt_aead_rejected (test_storage_pq.AgeStorageTests.test_tamper_recomputed_receipt_aead_rejected) ... ok
+test_tamper_trusted_receipt_rejected (test_storage_pq.AgeStorageTests.test_tamper_trusted_receipt_rejected) ... ok
+test_truncation_rejected_even_rehashed (test_storage_pq.AgeStorageTests.test_truncation_rejected_even_rehashed) ... ok
+test_wrong_key_no_plaintext (test_storage_pq.AgeStorageTests.test_wrong_key_no_plaintext) ... ok
+test_wrong_receipt_schema_size_and_digest (test_storage_pq.AgeStorageTests.test_wrong_receipt_schema_size_and_digest) ... ok
+test_malformed_seed_and_algorithm (test_storage_pq.WitnessSeedTests.test_malformed_seed_and_algorithm) ... ok
+test_native_seed_roundtrip (test_storage_pq.WitnessSeedTests.test_native_seed_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.468s
+
+OK
+
+--- signed-anchor-regression.log ---
+test_same_epoch_watermark_rollback_detected (test_evidence_anchor.EvidenceAnchorTests.test_same_epoch_watermark_rollback_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.044s
+
+OK
+
+--- signed-atlas-stress.log ---
+{
+  "version": "HS-ST01",
+  "source_commit": "9c07aa27bb9fd7118c81c3dee66bca842cf3a3a4",
+  "synthetic_only": true,
+  "age_version": "v1.4.0",
+  "max_concurrency": 8,
+  "parallel_wall_s": 0.8062,
+  "passed": 174,
+  "total": 174
+}
+failures []
+large {'test': '256MiB_exact_roundtrip', 'pass': True, 'bytes': 268435456, 'seal_seconds': 0.8206925920000003, 'restore_seconds': 1.1970850379999547, 'overhead': 67179}
