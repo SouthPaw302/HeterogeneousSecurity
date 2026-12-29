@@ -1,0 +1,164 @@
+{
+  "seed_train_extra": 1017,
+  "seed_test_new": 1027,
+  "train_rows": 1020,
+  "model": {
+    "rows": 360,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "selected": 360,
+    "coverage": 1.0,
+    "selective_correct": 360,
+    "selective_accuracy": 1.0,
+    "high_confidence_false_safe": 0,
+    "total_false_safe": 0,
+    "labels": [
+      "normal",
+      "malformed",
+      "scope",
+      "downgrade",
+      "stale",
+      "signature"
+    ],
+    "confusion": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        60,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        60,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        60,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    ],
+    "class_counts": {
+      "normal": 60,
+      "stale": 60,
+      "downgrade": 60,
+      "scope": 60,
+      "signature": 60,
+      "malformed": 60
+    }
+  },
+  "baseline": {
+    "rows": 360,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "selected": 360,
+    "coverage": 1.0,
+    "selective_correct": 360,
+    "selective_accuracy": 1.0,
+    "high_confidence_false_safe": 0,
+    "total_false_safe": 0,
+    "labels": [
+      "normal",
+      "malformed",
+      "scope",
+      "downgrade",
+      "stale",
+      "signature"
+    ],
+    "confusion": [
+      [
+        60,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        60,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        60,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        60,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        60,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    ],
+    "class_counts": {
+      "normal": 60,
+      "stale": 60,
+      "downgrade": 60,
+      "scope": 60,
+      "signature": 60,
+      "malformed": 60
+    }
+  },
+  "compound_cases": 30,
+  "compound_abstained": 30,
+  "actual_root_false_allows": 0,
+  "data_digest": "b9e44bb1c59c988d894024e4f33a16a32f43c39a1c911105cea0ee1db5b1bc1f",
+  "scientific_superiority_claim": false
+}
