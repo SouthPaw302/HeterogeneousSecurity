@@ -1,0 +1,201 @@
+{
+  "weights_sha256": "d5f15273d63ba0ae3ddc0e46e0782dacf62838dbb66d599d2630555cc56bd1d1",
+  "new_seed": 1105,
+  "model_observations": {
+    "rows": 1260,
+    "accuracy": 0.9531746031746032,
+    "macro_f1": 0.9536882676219804,
+    "selected": 1189,
+    "coverage": 0.9436507936507936,
+    "selective_correct": 1158,
+    "selective_accuracy": 0.9739276703111859,
+    "high_confidence_false_safe": 2,
+    "total_false_safe": 8,
+    "labels": [
+      "normal",
+      "auth_abuse",
+      "integrity",
+      "availability",
+      "replay",
+      "key_pressure",
+      "mixed"
+    ],
+    "confusion": [
+      [
+        175,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        171,
+        0,
+        0,
+        0,
+        1,
+        6
+      ],
+      [
+        3,
+        0,
+        172,
+        0,
+        0,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        0,
+        173,
+        0,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        174,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        171,
+        8
+      ],
+      [
+        0,
+        3,
+        4,
+        2,
+        4,
+        2,
+        165
+      ]
+    ],
+    "class_counts": {
+      "key_pressure": 180,
+      "replay": 180,
+      "mixed": 180,
+      "availability": 180,
+      "integrity": 180,
+      "auth_abuse": 180,
+      "normal": 180
+    }
+  },
+  "alert_only": {
+    "rows": 1260,
+    "accuracy": 0.9531746031746032,
+    "macro_f1": 0.9536882676219804,
+    "selected": 1020,
+    "coverage": 0.8095238095238095,
+    "selective_correct": 991,
+    "selective_accuracy": 0.9715686274509804,
+    "high_confidence_false_safe": 0,
+    "total_false_safe": 8,
+    "labels": [
+      "normal",
+      "auth_abuse",
+      "integrity",
+      "availability",
+      "replay",
+      "key_pressure",
+      "mixed"
+    ],
+    "confusion": [
+      [
+        175,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        171,
+        0,
+        0,
+        0,
+        1,
+        6
+      ],
+      [
+        3,
+        0,
+        172,
+        0,
+        0,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        0,
+        173,
+        0,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        174,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        171,
+        8
+      ],
+      [
+        0,
+        3,
+        4,
+        2,
+        4,
+        2,
+        165
+      ]
+    ],
+    "class_counts": {
+      "key_pressure": 180,
+      "replay": 180,
+      "mixed": 180,
+      "availability": 180,
+      "integrity": 180,
+      "auth_abuse": 180,
+      "normal": 180
+    }
+  },
+  "incident_rows": 1080,
+  "incident_alerts": 1017,
+  "incident_correct_alerts": 991,
+  "missed_or_abstained_incidents": 63,
+  "incident_correct_recall": 0.9175925925925926,
+  "no_model_retraining": true,
+  "negative_assurance_prohibited": true,
+  "functional_alert_gate": true,
+  "data_digest": "2b1904cae952d6f272b29b570be8d53696b81de2a58c9679001948f40f63e848"
+}
