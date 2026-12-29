@@ -1,0 +1,125 @@
+test_armored_pq_ciphertext_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_armored_pq_ciphertext_rejected) ... ok
+test_bad_headers_and_random_inputs_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_bad_headers_and_random_inputs_rejected) ... ok
+test_bit_flips_at_multiple_offsets_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_bit_flips_at_multiple_offsets_rejected) ... ok
+test_empty_payload_roundtrip (gemi_a_test.AgeCryptoAndTamperTests.test_empty_payload_roundtrip) ... ok
+test_invalid_recipients_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_invalid_recipients_rejected) ... ok
+test_large_multichunk_payload_roundtrip (gemi_a_test.AgeCryptoAndTamperTests.test_large_multichunk_payload_roundtrip) ... ok
+test_multi_recipient_pq_ciphertext_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_multi_recipient_pq_ciphertext_rejected) ... ok
+test_trailing_garbage_appended_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_trailing_garbage_appended_rejected) ... ok
+test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) ... 
+  test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=8745) ... FAIL
+  test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=13117) ... FAIL
+  test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=26219) ... FAIL
+  test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=26234) ... FAIL
+test_wrong_and_malformed_identities_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_wrong_and_malformed_identities_rejected) ... ok
+test_wrong_plaintext_digest_leaves_no_output (gemi_a_test.AgeCryptoAndTamperTests.test_wrong_plaintext_digest_leaves_no_output) ... ok
+test_concurrent_mixed_inspect_seal_restore (gemi_b_test.VaultConcurrencyAndSafetyTests.test_concurrent_mixed_inspect_seal_restore) ... ok
+test_concurrent_restore_distinct_destinations (gemi_b_test.VaultConcurrencyAndSafetyTests.test_concurrent_restore_distinct_destinations) ... ok
+test_concurrent_restore_same_destination_exactly_one_wins (gemi_b_test.VaultConcurrencyAndSafetyTests.test_concurrent_restore_same_destination_exactly_one_wins) ... ok
+test_concurrent_seal_distinct_destinations (gemi_b_test.VaultConcurrencyAndSafetyTests.test_concurrent_seal_distinct_destinations) ... ok
+test_concurrent_seal_same_destination_exactly_one_wins (gemi_b_test.VaultConcurrencyAndSafetyTests.test_concurrent_seal_same_destination_exactly_one_wins) ... ok
+test_directory_rejected_as_source_and_destination (gemi_b_test.VaultConcurrencyAndSafetyTests.test_directory_rejected_as_source_and_destination) ... ok
+test_missing_bin_dir_and_missing_binary_rejected (gemi_b_test.VaultConcurrencyAndSafetyTests.test_missing_bin_dir_and_missing_binary_rejected) ... ok
+test_parent_traversal_rejected (gemi_b_test.VaultConcurrencyAndSafetyTests.test_parent_traversal_rejected) ... ok
+test_partial_write_from_failing_age_subprocess_cleans_stage (gemi_b_test.VaultConcurrencyAndSafetyTests.test_partial_write_from_failing_age_subprocess_cleans_stage) ... ok
+test_publish_refuses_to_overwrite_existing_file (gemi_b_test.VaultConcurrencyAndSafetyTests.test_publish_refuses_to_overwrite_existing_file) ... ok
+test_relative_paths_work_without_traversal (gemi_b_test.VaultConcurrencyAndSafetyTests.test_relative_paths_work_without_traversal) ... ok
+test_restore_cleans_both_stages_on_plaintext_digest_mismatch (gemi_b_test.VaultConcurrencyAndSafetyTests.test_restore_cleans_both_stages_on_plaintext_digest_mismatch) ... ok
+test_seal_cleans_stage_when_destination_appears_mid_flight (gemi_b_test.VaultConcurrencyAndSafetyTests.test_seal_cleans_stage_when_destination_appears_mid_flight) ... ok
+test_special_characters_in_paths (gemi_b_test.VaultConcurrencyAndSafetyTests.test_special_characters_in_paths) ... ok
+test_symlink_source_dest_parent_key_and_dangling_rejected (gemi_b_test.VaultConcurrencyAndSafetyTests.test_symlink_source_dest_parent_key_and_dangling_rejected) ... ok
+test_timeout_expired_cleans_stage (gemi_b_test.VaultConcurrencyAndSafetyTests.test_timeout_expired_cleans_stage) ... ok
+test_truncated_or_expanded_ciphertext_rejected_before_publish (gemi_b_test.VaultConcurrencyAndSafetyTests.test_truncated_or_expanded_ciphertext_rejected_before_publish) ... ok
+test_armored_ciphertext_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_armored_ciphertext_rejected) ... ok
+test_cross_object_receipt_swap_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_cross_object_receipt_swap_rejected) ... ok
+test_cross_vault_identity_and_receipt_confusion_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_cross_vault_identity_and_receipt_confusion_rejected) ... ok
+test_forged_and_mutated_receipt_fields_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_forged_and_mutated_receipt_fields_rejected) ... ok
+test_header_tampering_rejected_even_with_recomputed_receipt (gemi_c_test.TrustBoundaryAndReceiptTests.test_header_tampering_rejected_even_with_recomputed_receipt) ... ok
+test_multi_identity_file_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_multi_identity_file_rejected) ... ok
+test_multi_recipient_ciphertext_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_multi_recipient_ciphertext_rejected) ... ok
+test_receipt_check_rejects_uppercase_plaintext_digest (gemi_c_test.TrustBoundaryAndReceiptTests.test_receipt_check_rejects_uppercase_plaintext_digest) ... ok
+test_receipt_constants_match_contract (gemi_c_test.TrustBoundaryAndReceiptTests.test_receipt_constants_match_contract) ... ok
+test_recomputed_receipt_for_wrong_size_rejected (gemi_c_test.TrustBoundaryAndReceiptTests.test_recomputed_receipt_for_wrong_size_rejected) ... ok
+test_same_key_receipt_substitution_caught_only_with_plaintext_sha256 (gemi_c_test.TrustBoundaryAndReceiptTests.test_same_key_receipt_substitution_caught_only_with_plaintext_sha256)
+Demonstrates that receipts carry no object/vault/recipient binding. ... ok
+
+======================================================================
+FAIL: test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=8745)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gemi-review/gemi_a_test.py", line 150, in test_truncations_rejected
+    self.assert_rejected(
+  File "gemi-review/gemi_a_test.py", line 53, in assert_rejected
+    with self.assertRaises((VaultError, OSError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'hs_storage.vault.VaultError'>, <class 'OSError'>) not raised
+
+======================================================================
+FAIL: test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=13117)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gemi-review/gemi_a_test.py", line 150, in test_truncations_rejected
+    self.assert_rejected(
+  File "gemi-review/gemi_a_test.py", line 53, in assert_rejected
+    with self.assertRaises((VaultError, OSError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'hs_storage.vault.VaultError'>, <class 'OSError'>) not raised
+
+======================================================================
+FAIL: test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=26219)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gemi-review/gemi_a_test.py", line 150, in test_truncations_rejected
+    self.assert_rejected(
+  File "gemi-review/gemi_a_test.py", line 53, in assert_rejected
+    with self.assertRaises((VaultError, OSError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'hs_storage.vault.VaultError'>, <class 'OSError'>) not raised
+
+======================================================================
+FAIL: test_truncations_rejected (gemi_a_test.AgeCryptoAndTamperTests.test_truncations_rejected) (cut=26234)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "gemi-review/gemi_a_test.py", line 150, in test_truncations_rejected
+    self.assert_rejected(
+  File "gemi-review/gemi_a_test.py", line 53, in assert_rejected
+    with self.assertRaises((VaultError, OSError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'hs_storage.vault.VaultError'>, <class 'OSError'>) not raised
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.107s
+
+FAILED (failures=4)
+
+Independent retest:
+[
+  {
+    "cut_bytes": 8745,
+    "inspect_accepts": true,
+    "postquantum": "yes",
+    "original_receipt_rejected": true,
+    "recomputed_receipt_rejected": true
+  },
+  {
+    "cut_bytes": 13117,
+    "inspect_accepts": true,
+    "postquantum": "yes",
+    "original_receipt_rejected": true,
+    "recomputed_receipt_rejected": true
+  },
+  {
+    "cut_bytes": 26219,
+    "inspect_accepts": true,
+    "postquantum": "yes",
+    "original_receipt_rejected": true,
+    "recomputed_receipt_rejected": true
+  },
+  {
+    "cut_bytes": 26234,
+    "inspect_accepts": true,
+    "postquantum": "yes",
+    "original_receipt_rejected": true,
+    "recomputed_receipt_rejected": true
+  }
+]
