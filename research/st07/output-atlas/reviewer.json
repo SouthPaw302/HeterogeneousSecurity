@@ -1,0 +1,67 @@
+{
+  "new_seed": 1009,
+  "total_candidates": 100,
+  "invalid_rejected": 20,
+  "valid": {
+    "rows": 80,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "selected": 80,
+    "coverage": 1.0,
+    "selective_correct": 80,
+    "selective_accuracy": 1.0,
+    "high_confidence_false_safe": 0,
+    "total_false_safe": 0,
+    "labels": [
+      "no_new_allow_on_probe",
+      "unsafe_on_probe"
+    ],
+    "confusion": [
+      [
+        40,
+        0
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    "class_counts": {
+      "no_new_allow_on_probe": 40,
+      "unsafe_on_probe": 40
+    }
+  },
+  "same_evidence_baseline": {
+    "rows": 80,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "selected": 80,
+    "coverage": 1.0,
+    "selective_correct": 80,
+    "selective_accuracy": 1.0,
+    "high_confidence_false_safe": 0,
+    "total_false_safe": 0,
+    "labels": [
+      "no_new_allow_on_probe",
+      "unsafe_on_probe"
+    ],
+    "confusion": [
+      [
+        40,
+        0
+      ],
+      [
+        0,
+        40
+      ]
+    ],
+    "class_counts": {
+      "no_new_allow_on_probe": 40,
+      "unsafe_on_probe": 40
+    }
+  },
+  "label_probe_count": 83,
+  "weights_unchanged": true,
+  "evidence_digest": "3f09a87b97da19a5e224b5a23b9f5397f773f51adbd8cbd0431a096231dde4ba",
+  "interpretation": "only advisory selected predictions; actual graph parser and probe oracle decide"
+}
