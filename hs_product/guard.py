@@ -123,9 +123,18 @@ class GuardedGateway(AuthorityGateway):
         return super().execute_reserved(q,envelope)
 
 
+def witness_private_key(alg, private_raw):
+    """Reconstruct raw 32-byte private seed using the algorithm-specific API."""
+    cls=algorithm(alg)[0]
+    require(type(private_raw) is bytes and len(private_raw)==32,'witness_private_seed')
+    if alg=='ml-dsa-44':
+        return cls.from_seed_bytes(private_raw)
+    return cls.from_private_bytes(private_raw)
+
+
 def witness_worker(path,ready,stop,db,witness,ledger,alg,private_raw):
     """Private socket exposes only attestation, not advance or key retrieval."""
-    key=algorithm(alg)[0].from_private_bytes(private_raw)
+    key=witness_private_key(alg,private_raw)
     w=Witness(db,witness,ledger,alg,key)
     try:
         def process(value):

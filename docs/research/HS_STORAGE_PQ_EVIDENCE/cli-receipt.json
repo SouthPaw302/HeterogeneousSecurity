@@ -1,0 +1,27 @@
+{
+  "cli_verified": true,
+  "payload_bytes": 33554432,
+  "cipher_bytes": 33564267,
+  "overhead_bytes": 9835,
+  "seal_seconds": 0.534075,
+  "restore_seconds": 0.630932,
+  "exact_hash_match": true,
+  "age_metadata": {
+    "armor": false,
+    "postquantum": "yes",
+    "sizes": {
+      "armor": 0,
+      "header": 1627,
+      "max_padding": 0,
+      "max_payload": 33554432,
+      "min_padding": 0,
+      "min_payload": 33554432,
+      "overhead": 8208
+    },
+    "stanza_types": [
+      "mlkem768x25519"
+    ],
+    "version": "age-encryption.org/v1"
+  },
+  "synthetic_only": true
+}

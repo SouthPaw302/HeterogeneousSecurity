@@ -1,0 +1,16 @@
+test_legacy_rejected (test_storage_pq.AgeStorageTests.test_legacy_rejected) ... ok
+test_no_overwrite (test_storage_pq.AgeStorageTests.test_no_overwrite) ... ok
+test_pq_roundtrip_and_official_interop (test_storage_pq.AgeStorageTests.test_pq_roundtrip_and_official_interop) ... ok
+test_symlink_and_malformed_recipient (test_storage_pq.AgeStorageTests.test_symlink_and_malformed_recipient) ... ok
+test_tamper_recomputed_receipt_aead_rejected (test_storage_pq.AgeStorageTests.test_tamper_recomputed_receipt_aead_rejected) ... ok
+test_tamper_trusted_receipt_rejected (test_storage_pq.AgeStorageTests.test_tamper_trusted_receipt_rejected) ... ok
+test_truncation_rejected_even_rehashed (test_storage_pq.AgeStorageTests.test_truncation_rejected_even_rehashed) ... ok
+test_wrong_key_no_plaintext (test_storage_pq.AgeStorageTests.test_wrong_key_no_plaintext) ... ok
+test_wrong_receipt_schema_size_and_digest (test_storage_pq.AgeStorageTests.test_wrong_receipt_schema_size_and_digest) ... ok
+test_malformed_seed_and_algorithm (test_storage_pq.WitnessSeedTests.test_malformed_seed_and_algorithm) ... ok
+test_native_seed_roundtrip (test_storage_pq.WitnessSeedTests.test_native_seed_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.839s
+
+OK
