@@ -1,0 +1,27 @@
+{
+  "schema": "HS-ST07/portable-advisory-qualification/v1",
+  "protocol_clear": 360,
+  "compound_abstentions": 30,
+  "reviewer_score_parity_rows": 84,
+  "reviewer_invalid_gate": 36,
+  "anomaly_rows": 1260,
+  "alert_precision": 0.9715686274509804,
+  "alert_coverage": 0.8095238095238095,
+  "permission_boundary_denied_contexts": 7,
+  "portable_stdlib_only": true,
+  "weights": {
+    "protocol": {
+      "sha256": "1b951ab9f7d6e858d849c5a5169ef2666c436da21f5c0ab01a1e87d5a1a6513c",
+      "bytes": 1865
+    },
+    "reviewer": {
+      "sha256": "aa66c31dc2d5f7274805a571a975c8103795fd9735f0b41d31c36895821b0fd2",
+      "bytes": 1179
+    },
+    "anomaly": {
+      "sha256": "d5f15273d63ba0ae3ddc0e46e0782dacf62838dbb66d599d2630555cc56bd1d1",
+      "bytes": 14868
+    }
+  },
+  "production": false
+}
