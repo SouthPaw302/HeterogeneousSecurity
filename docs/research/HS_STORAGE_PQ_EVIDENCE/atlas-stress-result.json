@@ -1,0 +1,835 @@
+{
+  "version": "HS-ST01",
+  "source_commit": "9c07aa27bb9fd7118c81c3dee66bca842cf3a3a4",
+  "synthetic_only": true,
+  "age_version": "v1.4.0",
+  "max_concurrency": 8,
+  "parallel_wall_s": 0.9507,
+  "passed": 174,
+  "total": 174,
+  "checks": [
+    {
+      "test": "parallel_roundtrip_0",
+      "pass": true,
+      "bytes": 0,
+      "elapsed_s": 0.1115
+    },
+    {
+      "test": "parallel_roundtrip_1",
+      "pass": true,
+      "bytes": 1,
+      "elapsed_s": 0.1266
+    },
+    {
+      "test": "parallel_roundtrip_2",
+      "pass": true,
+      "bytes": 15,
+      "elapsed_s": 0.138
+    },
+    {
+      "test": "parallel_roundtrip_3",
+      "pass": true,
+      "bytes": 16,
+      "elapsed_s": 0.1545
+    },
+    {
+      "test": "parallel_roundtrip_4",
+      "pass": true,
+      "bytes": 17,
+      "elapsed_s": 0.1518
+    },
+    {
+      "test": "parallel_roundtrip_5",
+      "pass": true,
+      "bytes": 63,
+      "elapsed_s": 0.1121
+    },
+    {
+      "test": "parallel_roundtrip_6",
+      "pass": true,
+      "bytes": 64,
+      "elapsed_s": 0.0736
+    },
+    {
+      "test": "parallel_roundtrip_7",
+      "pass": true,
+      "bytes": 65,
+      "elapsed_s": 0.0936
+    },
+    {
+      "test": "parallel_roundtrip_8",
+      "pass": true,
+      "bytes": 1023,
+      "elapsed_s": 0.085
+    },
+    {
+      "test": "parallel_roundtrip_9",
+      "pass": true,
+      "bytes": 1024,
+      "elapsed_s": 0.0797
+    },
+    {
+      "test": "parallel_roundtrip_10",
+      "pass": true,
+      "bytes": 1025,
+      "elapsed_s": 0.0982
+    },
+    {
+      "test": "parallel_roundtrip_11",
+      "pass": true,
+      "bytes": 65535,
+      "elapsed_s": 0.0775
+    },
+    {
+      "test": "parallel_roundtrip_12",
+      "pass": true,
+      "bytes": 65536,
+      "elapsed_s": 0.1644
+    },
+    {
+      "test": "parallel_roundtrip_13",
+      "pass": true,
+      "bytes": 65537,
+      "elapsed_s": 0.1282
+    },
+    {
+      "test": "parallel_roundtrip_14",
+      "pass": true,
+      "bytes": 131071,
+      "elapsed_s": 0.1218
+    },
+    {
+      "test": "parallel_roundtrip_15",
+      "pass": true,
+      "bytes": 131072,
+      "elapsed_s": 0.1331
+    },
+    {
+      "test": "parallel_roundtrip_16",
+      "pass": true,
+      "bytes": 131073,
+      "elapsed_s": 0.1137
+    },
+    {
+      "test": "parallel_roundtrip_17",
+      "pass": true,
+      "bytes": 1048575,
+      "elapsed_s": 0.18
+    },
+    {
+      "test": "parallel_roundtrip_18",
+      "pass": true,
+      "bytes": 1048576,
+      "elapsed_s": 0.1949
+    },
+    {
+      "test": "parallel_roundtrip_19",
+      "pass": true,
+      "bytes": 1048577,
+      "elapsed_s": 0.1774
+    },
+    {
+      "test": "parallel_roundtrip_20",
+      "pass": true,
+      "bytes": 0,
+      "elapsed_s": 0.0803
+    },
+    {
+      "test": "parallel_roundtrip_21",
+      "pass": true,
+      "bytes": 1,
+      "elapsed_s": 0.1005
+    },
+    {
+      "test": "parallel_roundtrip_22",
+      "pass": true,
+      "bytes": 15,
+      "elapsed_s": 0.0761
+    },
+    {
+      "test": "parallel_roundtrip_23",
+      "pass": true,
+      "bytes": 16,
+      "elapsed_s": 0.0699
+    },
+    {
+      "test": "parallel_roundtrip_24",
+      "pass": true,
+      "bytes": 17,
+      "elapsed_s": 0.0618
+    },
+    {
+      "test": "parallel_roundtrip_25",
+      "pass": true,
+      "bytes": 63,
+      "elapsed_s": 0.135
+    },
+    {
+      "test": "parallel_roundtrip_26",
+      "pass": true,
+      "bytes": 64,
+      "elapsed_s": 0.0929
+    },
+    {
+      "test": "parallel_roundtrip_27",
+      "pass": true,
+      "bytes": 65,
+      "elapsed_s": 0.0695
+    },
+    {
+      "test": "parallel_roundtrip_28",
+      "pass": true,
+      "bytes": 1023,
+      "elapsed_s": 0.0984
+    },
+    {
+      "test": "parallel_roundtrip_29",
+      "pass": true,
+      "bytes": 1024,
+      "elapsed_s": 0.079
+    },
+    {
+      "test": "parallel_roundtrip_30",
+      "pass": true,
+      "bytes": 1025,
+      "elapsed_s": 0.0744
+    },
+    {
+      "test": "parallel_roundtrip_31",
+      "pass": true,
+      "bytes": 65535,
+      "elapsed_s": 0.1257
+    },
+    {
+      "test": "parallel_roundtrip_32",
+      "pass": true,
+      "bytes": 65536,
+      "elapsed_s": 0.1474
+    },
+    {
+      "test": "parallel_roundtrip_33",
+      "pass": true,
+      "bytes": 65537,
+      "elapsed_s": 0.1416
+    },
+    {
+      "test": "parallel_roundtrip_34",
+      "pass": true,
+      "bytes": 131071,
+      "elapsed_s": 0.1127
+    },
+    {
+      "test": "parallel_roundtrip_35",
+      "pass": true,
+      "bytes": 131072,
+      "elapsed_s": 0.1194
+    },
+    {
+      "test": "parallel_roundtrip_36",
+      "pass": true,
+      "bytes": 131073,
+      "elapsed_s": 0.1028
+    },
+    {
+      "test": "parallel_roundtrip_37",
+      "pass": true,
+      "bytes": 1048575,
+      "elapsed_s": 0.1548
+    },
+    {
+      "test": "parallel_roundtrip_38",
+      "pass": true,
+      "bytes": 1048576,
+      "elapsed_s": 0.1184
+    },
+    {
+      "test": "parallel_roundtrip_39",
+      "pass": true,
+      "bytes": 1048577,
+      "elapsed_s": 0.1218
+    },
+    {
+      "test": "parallel_roundtrip_40",
+      "pass": true,
+      "bytes": 0,
+      "elapsed_s": 0.0996
+    },
+    {
+      "test": "parallel_roundtrip_41",
+      "pass": true,
+      "bytes": 1,
+      "elapsed_s": 0.0999
+    },
+    {
+      "test": "parallel_roundtrip_42",
+      "pass": true,
+      "bytes": 15,
+      "elapsed_s": 0.0845
+    },
+    {
+      "test": "parallel_roundtrip_43",
+      "pass": true,
+      "bytes": 16,
+      "elapsed_s": 0.0981
+    },
+    {
+      "test": "parallel_roundtrip_44",
+      "pass": true,
+      "bytes": 17,
+      "elapsed_s": 0.0739
+    },
+    {
+      "test": "parallel_roundtrip_45",
+      "pass": true,
+      "bytes": 63,
+      "elapsed_s": 0.0993
+    },
+    {
+      "test": "parallel_roundtrip_46",
+      "pass": true,
+      "bytes": 64,
+      "elapsed_s": 0.1172
+    },
+    {
+      "test": "parallel_roundtrip_47",
+      "pass": true,
+      "bytes": 65,
+      "elapsed_s": 0.1148
+    },
+    {
+      "test": "parallel_roundtrip_48",
+      "pass": true,
+      "bytes": 1023,
+      "elapsed_s": 0.0982
+    },
+    {
+      "test": "parallel_roundtrip_49",
+      "pass": true,
+      "bytes": 1024,
+      "elapsed_s": 0.1295
+    },
+    {
+      "test": "parallel_roundtrip_50",
+      "pass": true,
+      "bytes": 1025,
+      "elapsed_s": 0.0981
+    },
+    {
+      "test": "parallel_roundtrip_51",
+      "pass": true,
+      "bytes": 65535,
+      "elapsed_s": 0.1416
+    },
+    {
+      "test": "parallel_roundtrip_52",
+      "pass": true,
+      "bytes": 65536,
+      "elapsed_s": 0.0964
+    },
+    {
+      "test": "parallel_roundtrip_53",
+      "pass": true,
+      "bytes": 65537,
+      "elapsed_s": 0.1244
+    },
+    {
+      "test": "parallel_roundtrip_54",
+      "pass": true,
+      "bytes": 131071,
+      "elapsed_s": 0.0974
+    },
+    {
+      "test": "parallel_roundtrip_55",
+      "pass": true,
+      "bytes": 131072,
+      "elapsed_s": 0.079
+    },
+    {
+      "test": "parallel_roundtrip_56",
+      "pass": true,
+      "bytes": 131073,
+      "elapsed_s": 0.0986
+    },
+    {
+      "test": "parallel_roundtrip_57",
+      "pass": true,
+      "bytes": 1048575,
+      "elapsed_s": 0.1277
+    },
+    {
+      "test": "parallel_roundtrip_58",
+      "pass": true,
+      "bytes": 1048576,
+      "elapsed_s": 0.1191
+    },
+    {
+      "test": "parallel_roundtrip_59",
+      "pass": true,
+      "bytes": 1048577,
+      "elapsed_s": 0.119
+    },
+    {
+      "test": "256MiB_exact_roundtrip",
+      "pass": true,
+      "bytes": 268435456,
+      "seal_seconds": 0.7409872389999919,
+      "restore_seconds": 1.3618204709999873,
+      "overhead": 67179
+    },
+    {
+      "test": "wrong_receiver_rejected",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_0",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_1",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_10",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_100",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_1000",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_1890",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_5194",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_6721",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_11334",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_12143",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_15426",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_16150",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_17416",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_17436",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_21253",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_22732",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_23421",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_23619",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_26471",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_27044",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_27835",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_32019",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_38027",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_40625",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_42289",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_43206",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_45262",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_46540",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_46606",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_48156",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_50707",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_51150",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_51268",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_52091",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_53128",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_56203",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_58177",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_59996",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_61138",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_61878",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_62237",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_64834",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_65240",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_65536",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_68067",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_68224",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_68608",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_71237",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_72431",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_72530",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_72739",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_73399",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_73513",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_75550",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_75845",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_75858",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_75927",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_76264",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_76530",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_78707",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_79507",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_79983",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_81225",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_81726",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_84061",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_84812",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_86787",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_88448",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_89874",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_93278",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_94436",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_97620",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_101694",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_103824",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_105274",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_108211",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_108513",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_111078",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_112995",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_114274",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_115645",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_118324",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_120329",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_121286",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_123532",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_124148",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_125535",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_131072",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_132632",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_133266",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_136019",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_136403",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_140147",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_140687",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_143560",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_144022",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_146415",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_150042",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_151689",
+      "pass": true
+    },
+    {
+      "test": "tamper_rehashed_151690",
+      "pass": true
+    },
+    {
+      "test": "truncation_rehashed_1",
+      "pass": true
+    },
+    {
+      "test": "truncation_rehashed_16",
+      "pass": true
+    },
+    {
+      "test": "truncation_rehashed_128",
+      "pass": true
+    },
+    {
+      "test": "truncation_rehashed_65536",
+      "pass": true
+    },
+    {
+      "test": "truncation_rehashed_151690",
+      "pass": true
+    },
+    {
+      "test": "concurrent_seal_no_overwrite",
+      "pass": true,
+      "winners": 1
+    },
+    {
+      "test": "concurrent_restore_no_overwrite",
+      "pass": true,
+      "winners": 1
+    },
+    {
+      "test": "trusted_original_receipt_rejects_valid_substitution",
+      "pass": true
+    },
+    {
+      "test": "trusted_plaintext_digest_rejects_replaced_receipt",
+      "pass": true
+    },
+    {
+      "test": "known_limitation_untrusted_receipt_accepts_valid_replacement",
+      "pass": true,
+      "classification": "expected threat-model limitation, not evidence of origin authentication"
+    },
+    {
+      "test": "subprocess_timeout_fails_closed",
+      "pass": true
+    },
+    {
+      "test": "no_temp_stage_leaks_after_handled_errors",
+      "pass": true
+    }
+  ]
+}
