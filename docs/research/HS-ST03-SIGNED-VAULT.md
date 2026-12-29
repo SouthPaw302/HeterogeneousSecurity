@@ -16,6 +16,7 @@ Actual Linux CPU tests with pinned age v1.4.0 digest `63d2f666efd5456eff86c95644
 - 21/21 signed-vault tests including genuine signatures/witnesses, wrong keys, substitution, stale/fork/divergent histories, replay, restart, duplicate receipts and second challenge.
 - 11/11 previous age/witness tests.
 - 1/1 evidence anchor rollback test.
+- 188/188 previously selected nonsocket regression tests rerun successfully (this set overlaps the anchor test). [Full log](HS_STORAGE_PQ_EVIDENCE/HS-ST03-selected-regressions.log). Socket-dependent integration remains unqualified.
 - Original Atlas HS-ST01 stress harness rerun on modified adapter: 174/174 explicit checks passed, including 256 MiB exact round trip (0.821s seal, 1.197s restore). Harness receipt identifies its original fixture source; this report identifies tested new code. Timing is environment-specific.
 - Cross-project SI05 encrypted replica integration qualified separately in NeuralMesh with a locally trained synthetic HS classifier.
 
