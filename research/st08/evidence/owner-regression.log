@@ -1,0 +1,20 @@
+test_backup_cli_requires_different_filesystem (test_owner_kit.OwnerKitTests.test_backup_cli_requires_different_filesystem) ... ok
+test_detached_signers_public_combiner (test_owner_kit.OwnerKitTests.test_detached_signers_public_combiner) ... ok
+test_never_overwrites_private_directory (test_owner_kit.OwnerKitTests.test_never_overwrites_private_directory) ... ok
+test_one_signature_key_per_invocation_and_backup (test_owner_kit.OwnerKitTests.test_one_signature_key_per_invocation_and_backup) ... ok
+test_private_permission_boundary (test_owner_kit.OwnerKitTests.test_private_permission_boundary) ... ok
+test_recovery_corrupted_challenge_rejected (test_owner_kit.OwnerKitTests.test_recovery_corrupted_challenge_rejected) ... ok
+test_recovery_init_and_backup_real_challenge (test_owner_kit.OwnerKitTests.test_recovery_init_and_backup_real_challenge) ... ok
+test_recovery_wrong_pin_rejected (test_owner_kit.OwnerKitTests.test_recovery_wrong_pin_rejected) ... ok
+test_signature_wrong_pin_and_same_filesystem_refuse (test_owner_kit.OwnerKitTests.test_signature_wrong_pin_and_same_filesystem_refuse) ... ok
+test_offline_witness_rejects_old_signed_checkpoint (test_owner_workflow.OwnerWorkflowTests.test_offline_witness_rejects_old_signed_checkpoint) ... ok
+test_real_cli_ceremony_and_two_fresh_offline_challenges (test_owner_workflow.OwnerWorkflowTests.test_real_cli_ceremony_and_two_fresh_offline_challenges) ... ok
+test_second_round_replayed_proofs_rejected (test_owner_workflow.OwnerWorkflowTests.test_second_round_replayed_proofs_rejected) ... ok
+test_tampered_manifest_and_wrong_challenge_scope (test_owner_workflow.OwnerWorkflowTests.test_tampered_manifest_and_wrong_challenge_scope) ... ok
+test_witness_skip_and_fork_rejected (test_owner_workflow.OwnerWorkflowTests.test_witness_skip_and_fork_rejected) ... ok
+test_wrong_trust_or_body_pin_rejected (test_owner_workflow.OwnerWorkflowTests.test_wrong_trust_or_body_pin_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 25.635s
+
+OK

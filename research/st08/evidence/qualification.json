@@ -1,0 +1,143 @@
+{
+  "checks": [
+    {
+      "check": "recovery_key_backup_real_challenge",
+      "observed_utc": "2026-12-29T08:52:14.821965+00:00",
+      "pass": true
+    },
+    {
+      "check": "same_host_not_physical_independence",
+      "observed_utc": "2026-12-29T08:52:14.822028+00:00",
+      "pass": true
+    },
+    {
+      "check": "backup_manifest_signer-ed25519",
+      "observed_utc": "2026-12-29T08:52:14.826790+00:00",
+      "pass": true
+    },
+    {
+      "check": "backup_manifest_signer-ml-dsa-44",
+      "observed_utc": "2026-12-29T08:52:14.838219+00:00",
+      "pass": true
+    },
+    {
+      "check": "backup_checkpoint_witness-ed25519",
+      "observed_utc": "2026-12-29T08:52:14.840067+00:00",
+      "pass": true
+    },
+    {
+      "check": "backup_checkpoint_witness-ml-dsa-44",
+      "observed_utc": "2026-12-29T08:52:14.841759+00:00",
+      "pass": true
+    },
+    {
+      "check": "reopened_witness_heads",
+      "observed_utc": "2026-12-29T08:52:14.945814+00:00",
+      "pass": true
+    },
+    {
+      "check": "restore_from_replica_and_backup_key_exact",
+      "observed_utc": "2026-12-29T08:52:14.983094+00:00",
+      "pass": true
+    },
+    {
+      "check": "two_unique_live_challenges",
+      "observed_utc": "2026-12-29T08:52:14.983330+00:00",
+      "pass": true
+    },
+    {
+      "check": "rollback_old_manifest",
+      "observed_utc": "2026-12-29T08:52:14.988469+00:00",
+      "pass": true
+    },
+    {
+      "check": "rollback_no_plaintext",
+      "observed_utc": "2026-12-29T08:52:14.988547+00:00",
+      "pass": true
+    },
+    {
+      "check": "missing_witness",
+      "observed_utc": "2026-12-29T08:52:14.989349+00:00",
+      "pass": true
+    },
+    {
+      "check": "missing_witness_no_plaintext",
+      "observed_utc": "2026-12-29T08:52:14.989381+00:00",
+      "pass": true
+    },
+    {
+      "check": "tampered_replica",
+      "observed_utc": "2026-12-29T08:52:15.005328+00:00",
+      "pass": true
+    },
+    {
+      "check": "tamper_no_plaintext",
+      "observed_utc": "2026-12-29T08:52:15.005490+00:00",
+      "pass": true
+    },
+    {
+      "check": "8_verified_search_rows",
+      "observed_utc": "2026-12-29T08:52:15.009746+00:00",
+      "pass": true
+    },
+    {
+      "check": "search_witness",
+      "observed_utc": "2026-12-29T08:52:15.009780+00:00",
+      "pass": true
+    },
+    {
+      "check": "search_scope_hash",
+      "observed_utc": "2026-12-29T08:52:15.009789+00:00",
+      "pass": true
+    },
+    {
+      "check": "search_empty",
+      "observed_utc": "2026-12-29T08:52:15.009796+00:00",
+      "pass": true
+    },
+    {
+      "check": "historical_not_live",
+      "observed_utc": "2026-12-29T08:52:15.009799+00:00",
+      "pass": true
+    },
+    {
+      "check": "truncated_history",
+      "observed_utc": "2026-12-29T08:52:15.012101+00:00",
+      "pass": true
+    },
+    {
+      "check": "wrong_trust_pin",
+      "observed_utc": "2026-12-29T08:52:15.012241+00:00",
+      "pass": true
+    },
+    {
+      "check": "forged_archived_witness",
+      "observed_utc": "2026-12-29T08:52:15.016476+00:00",
+      "pass": true
+    },
+    {
+      "check": "archived_challenge_replay",
+      "observed_utc": "2026-12-29T08:52:15.021546+00:00",
+      "pass": true
+    },
+    {
+      "check": "revalidated_restored_evidence",
+      "observed_utc": "2026-12-29T08:52:15.028779+00:00",
+      "pass": true
+    }
+  ],
+  "head_sha256": "4b727fb1c474ac9cbfde7f84574b99357bc1f192441cb6ca4ba00ac6b3568d54",
+  "live_owner_genesis_encrypted": false,
+  "manifest_count": 2,
+  "observed_utc": "2026-12-29T08:52:15.029345+00:00",
+  "owner_keys_generated": false,
+  "passed": 25,
+  "physical_independence_verified": false,
+  "platform": "Linux",
+  "schema": "hs.st08.lab-rehearsal.v1",
+  "scope": "synthetic_same_host_only",
+  "timestamps_authenticated": false,
+  "total": 25,
+  "trust_sha256": "3ce8a36fd52bc933ae19aa334a1375549be4f1a3d907a94dcfc1b7bc0a238f69",
+  "windows_qualified": false
+}
