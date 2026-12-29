@@ -1,0 +1,67 @@
+{
+  "native_cli": "Antigravity 1.6.5",
+  "status": "SUCCESS",
+  "duration_seconds": 67.486431224,
+  "roles": [
+    {
+      "name": "coordinator",
+      "role": "coordinator",
+      "model": "gemini-helium-low"
+    },
+    {
+      "name": "worker-a",
+      "role": "worker",
+      "model": "gemini-helium-low"
+    },
+    {
+      "name": "worker-p",
+      "role": "worker",
+      "model": "gemini-helium-low"
+    },
+    {
+      "name": "worker-r",
+      "role": "worker",
+      "model": "gemini-helium-low"
+    }
+  ],
+  "board": [
+    {
+      "seq": 1,
+      "agent": "coordinator",
+      "kind": "brief"
+    },
+    {
+      "seq": 2,
+      "agent": "coordinator",
+      "kind": "brief"
+    },
+    {
+      "seq": 3,
+      "agent": "coordinator",
+      "kind": "brief"
+    },
+    {
+      "seq": 4,
+      "agent": "worker-r",
+      "kind": "handoff"
+    },
+    {
+      "seq": 5,
+      "agent": "worker-a",
+      "kind": "handoff"
+    },
+    {
+      "seq": 6,
+      "agent": "worker-p",
+      "kind": "handoff"
+    }
+  ],
+  "actual_native_tool_calls": {
+    "swarm": 4,
+    "read_board": 3,
+    "swarm_wait": 2,
+    "read_file": 3
+  },
+  "source": "board and native final event, no private reasoning/session IDs",
+  "workers_executed_tests": false
+}
