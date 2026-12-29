@@ -1,0 +1,117 @@
+{
+  "synthetic_only": true,
+  "files": {
+    "qualify_shadow_adapter.py": {
+      "sha256": "f1732ebadc06541a6545b7bcd6802c5949331cc82d713530f122738af51854b4",
+      "bytes": 3768
+    },
+    "atlas_correction.py": {
+      "sha256": "49e13aae18e996c9b94dc0f5692f11726c3657f48e552803e9e56b87fa06705c",
+      "bytes": 15471
+    },
+    "st07_anomaly.py": {
+      "sha256": "5cb0974fe11113e1e3aa467a5a4b3ff98a221b4b506fda29165edf38513e0123",
+      "bytes": 21392
+    },
+    "qualify_portable.py": {
+      "sha256": "ff3612a14cef5d542ca245bfaf59012caa45a833d92712747ba8b4a683d94a25",
+      "bytes": 3018
+    },
+    "shadow_adapter.py": {
+      "sha256": "48d79289ed42e27d35ee25fa433f639a21b156595da49130b9ca82edc838c946",
+      "bytes": 2477
+    },
+    "swarm-receipt.json": {
+      "sha256": "0e9abcea3b15fc243d0deb907ec9a1df4e463f05125cc8b33483f23ddf3b006f",
+      "bytes": 1243
+    },
+    "st07_protocol.py": {
+      "sha256": "0d4847fed85d8962881e6db525cfd951aa36003cc619c04a2c793eb35857c039",
+      "bytes": 26098
+    },
+    "advisory_runtime.py": {
+      "sha256": "d0f2dced3c10da18149f3fe46071a24ebcb944bdc374d20cc8443eedbb28d0a5",
+      "bytes": 4330
+    },
+    "atlas_final.py": {
+      "sha256": "be17e4156945fcb8d2c61b8a1a553b7a66acf66e943a4b6eaa0d64601c848138",
+      "bytes": 4927
+    },
+    "st07_reviewer.py": {
+      "sha256": "3ee4ed8a6e695aabeb33c5176ed1a759c9927e0a26630bb577455aa32c95d5ef",
+      "bytes": 20836
+    },
+    "output-atlas/portable-qualification.json": {
+      "sha256": "80a853e63ef7f717bc5e55c124d1cd7ce15d5b1c18f427cd9d23b03b4a7afe68",
+      "bytes": 793
+    },
+    "output-atlas/anomaly.json": {
+      "sha256": "6006ea4fa5a0336e67e800c1555a6cdf02b3d41d1ffc5b4f65072ed056f4de04",
+      "bytes": 3038
+    },
+    "output-atlas/protocol.weights.json": {
+      "sha256": "c2b9eae1d94998c0cf78f44cc259235d17e8a6f7e552e0ffe6fb5e7925b6d016",
+      "bytes": 1757
+    },
+    "output-atlas/reviewer.json": {
+      "sha256": "f900ff0a3495ab4c63079ad956f0aeb30ef6a7f67b68eb47a11e405a313e98d1",
+      "bytes": 1367
+    },
+    "output-atlas/anomaly.weights.json": {
+      "sha256": "d5f15273d63ba0ae3ddc0e46e0782dacf62838dbb66d599d2630555cc56bd1d1",
+      "bytes": 14868
+    },
+    "output-atlas/protocol.final.json": {
+      "sha256": "fd150beb0438d9bc3832335cdd92ae17bd8874c64bd6dbde3cd5efe3d08b7afe",
+      "bytes": 2384
+    },
+    "output-atlas/protocol.json": {
+      "sha256": "58f394a66227e4cb810a38f398ce10ca8c9771203770c65f9dd1541911d1b903",
+      "bytes": 2463
+    },
+    "output-atlas/anomaly.final.json": {
+      "sha256": "953251d6268c73e314684ed4a15859600c6ee35b175c15373814767379caf281",
+      "bytes": 3174
+    },
+    "output-atlas/protocol.final.weights.json": {
+      "sha256": "1b951ab9f7d6e858d849c5a5169ef2666c436da21f5c0ab01a1e87d5a1a6513c",
+      "bytes": 1865
+    },
+    "output-atlas/reviewer.weights.json": {
+      "sha256": "aa66c31dc2d5f7274805a571a975c8103795fd9735f0b41d31c36895821b0fd2",
+      "bytes": 1179
+    },
+    "output-atlas/shadow-interface-qualification.json": {
+      "sha256": "9a35fab769b9661bdaae04db9761c20000539bc6838081f5e24b46799a085248",
+      "bytes": 674
+    },
+    "output-first/st07_reviewer_result.json": {
+      "sha256": "48c4cf41a8a76f21cbb6ec4e13df96c60efbc9f13130227d4650197ffb2343d0",
+      "bytes": 7088
+    },
+    "output-first/st07_anomaly_result.json": {
+      "sha256": "0219221213685189405330fb0eab4d4c6c0de221718a50144bd9b2b946c0cfa6",
+      "bytes": 20725
+    },
+    "output-first/st07_protocol_result.json": {
+      "sha256": "cd1adba508e47af4e8815492e38f4a28e63ef9af71506add4dd7505a7068247e",
+      "bytes": 231778
+    },
+    "output-first/st07_reviewer_corrected.json": {
+      "sha256": "dda793d5654c3c8a039e91ddce4d814aa3bf87406988557e66b230971c9b2b38",
+      "bytes": 3226
+    },
+    "original/st07_anomaly.py": {
+      "sha256": "5cb0974fe11113e1e3aa467a5a4b3ff98a221b4b506fda29165edf38513e0123",
+      "bytes": 21392
+    },
+    "original/st07_protocol.py": {
+      "sha256": "0d4847fed85d8962881e6db525cfd951aa36003cc619c04a2c793eb35857c039",
+      "bytes": 26098
+    },
+    "original/st07_reviewer.py": {
+      "sha256": "c2d008525bf11ae1fe4a5d70d093300b67f7c073be682de5af74b8f5c2bd945d",
+      "bytes": 20589
+    }
+  }
+}
