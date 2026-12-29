@@ -1,0 +1,36 @@
+# HS-ST07 — native Gemi swarm corrective batch
+
+Research-only completion, three functional bounded advisory components. **No claim that learned models outperform HS's cryptographic authority or are ready for production.** [ST06 failed baseline](HS-ST06-RESULTS.md) retained; [ST07 preregistration](HS-ST07-PREREG.md) written before native swarm. Local CPU; actual HS source, official age v1.4.0, pinned cryptography 51.0.1, NumPy 2.3.5, sklearn 1.8.0. No owner keys or data, no paid runner, no main merge.
+
+## Native Gemi collaboration
+Actual official Antigravity CLI 1.6.5 native swarm, SUCCESS in 67.486 seconds: coordinator and three independent Helium Low workers; six board records, three addressed briefs and three completed handoffs. Each wrote a separate real model script without running tests. Atlas reviewed and executed all three, independently corrected failures, then evaluated fresh seeds. [Native receipt](../../research/st07/swarm-receipt.json). This is provider-assisted development, not locally inferred Gemi weights or evidence of access to provider internals.
+
+## Original Gemi candidates and fixes
+- Protocol: evidence-aware classifier 78.0% accuracy, six high-confidence false-safe predictions vs evidence-aware deterministic 100%. Real age fixture. Atlas grouped verified gate observations, trained a decision tree rather than a guess about signature appearance. First fresh challenge still exposed validly signed wrong-object/project scope misclassification (83.33% overall); retained the failure. Added independently generated real signed foreign-scope training cases, distinct seeds 1017/1027, and explicit compound abstention.
+- Reviewer: submitted binary logistic predictor incorrectly applied softmax to the single sklearn logit, initially 57.14% with 36 high-confidence false-safe predictions. Corrected the mathematical inference path (zero logit for class 0), froze the originally fitted weights. Recomputed the exact original holdout digest: 85.71% all valid cases; 60/60 selected predictions correct, 24 abstentions, zero high-conf false-safe. Did not retrain these weights. Fresh seed 1009 below.
+- Anomaly: Gemi's new 720-row holdout 94.86% accuracy, .9466 macro-F1 vs .8690 simple validation-tuned rule; 91.67% coverage and no accepted false-safe. Atlas expanded mixed-event curriculum and stronger comparator, 840-row seed 1104 had 94.76% raw accuracy, 97.01% selected accuracy but two confident false-safe errors. Retained the failure. Frozen weights used for new seed 1105 with explicit **alert-only** architecture. Negative assurance is prohibited, even when the classifier predicts normal. Do not interpret this as perfect incident detection.
+
+## Final independently evaluated functionality
+
+| Component | Final fresh test | Outcome |
+|---|---|---|
+| Protocol | 390 cases, seed 1027 | 360/360 clear fault categories correct; 30/30 compound cases abstained; deterministic evidence comparator 360/360 too. No incremental superiority or root false allow. |
+| Reviewer | 100 candidates, seed 1009 | 20 invalid rejected by actual Policy parser; predicted 80/80 valid policy risk labels correctly, actual independent oracle probes. Same-evidence rule also 80/80. No proof of exhaustive policy safety. |
+| Anomaly | 1,260 windows, 7 classes including mixed, seed 1105 | Raw accuracy 95.32%, 2 high-confidence false-normal under raw policy. Alert-only accepts 1,020/1,260 (80.95%) and labels 991/1,020 (97.16%) correctly. Zero accepted negative assurance by design; 63/1,080 incident windows missed or abstained, plus 26 wrong incident-category alerts and 3 normal false-positive alerts. Overall correct incident-label recall 91.76%. |
+
+All three meet the narrow **functional advisory** criteria with explicit gating/abstention, but only the original narrow anomaly comparison passed the preregistered scientific superiority gate. Do not claim broad security qualification or stronger-than-deterministic inference: the stronger baseline was tied by protocol/reviewer, and missed anomaly incidents remain.
+
+### Actual HS protocol connection
+[Shadow adapter](../../research/st07/shadow_adapter.py) uses actual HS dual-signature validation and fresh challenge-bound witness verification against separately trusted expected head. It consumes signed/sequence/format observations, not exposed private keys; missing or divergent witnesses produce abstention. Policy review invokes the actual deterministic Policy parser and bounded comparative evaluator; malformed cases never reach ML. Anomaly accepts only bounded ordinal numeric event windows; no free text or arbitrary tool access. Every adapter returns `permission_decision: None` and `authority: advisory_only`. No live integration or production authority. Eight actual local integration checks passed: current witnessed, stale signed, forged signature, witness loss, valid/invalid policy, numeric/malformed telemetry. Local witnesses and keys disposable, not independent physical stores. [Receipt](../../research/st07/output-atlas/shadow-interface-qualification.json).
+
+### Portable artifacts
+- [Protocol learned tree](../../research/st07/output-atlas/protocol.final.weights.json) 1,865 bytes
+- [Reviewer corrected binary linear](../../research/st07/output-atlas/reviewer.weights.json) 1,179 bytes
+- [Anomaly mixed-event linear](../../research/st07/output-atlas/anomaly.weights.json) 14,868 bytes
+- [Standard-library inference](../../research/st07/advisory_runtime.py), [portable qualification](../../research/st07/output-atlas/portable-qualification.json). Verified protocol parity on clear/compound cases, binary reviewer parity against frozen 84-row original holdout, and alert statistics on 1,260 cases. Model outputs are bounded, advisory only.
+- Gemi sources: [protocol](../../research/st07/st07_protocol.py), [anomaly](../../research/st07/st07_anomaly.py), [corrected reviewer](../../research/st07/st07_reviewer.py), [original reviewer with binary bug](../../research/st07/original/st07_reviewer.py).
+- [Atlas corrective harness](../../research/st07/atlas_correction.py), [final fresh evaluation](../../research/st07/atlas_final.py), [protocol](../../research/st07/output-atlas/protocol.final.json), [reviewer](../../research/st07/output-atlas/reviewer.json), [anomaly](../../research/st07/output-atlas/anomaly.final.json), [full artifact index](../../research/st07/artifact-index.json).
+
+Owner research archive `HS-ST07-GEMI-CORRECTIVE-BATCH.zip`, SHA-256 `ee733c8e15751fe713f0ad590015a9f9934a813c883f7bdfc072ee19daa531d8`, 107769 bytes, 29 entries: original and corrected code, all first, interim and final results, model weights, board metadata and checks. No raw keys/session identifiers. Rerun source scripts from repository root using pinned dependencies and verified HS_AGE_BIN; original Gemi output directory then rerun corrected inference without refitting original reviewer weights or replacing earlier evidence.
+
+**Disposition:** functionality restored in lab; keep as bounded advisory research candidates. HS deterministic grammar, signatures, witness freshness, and authorization remain final. No deployment, no live alert collection, no Nexus key or vault migration. Device mesh and searchable witness/log work are subsequent backlog items, not implemented here.
