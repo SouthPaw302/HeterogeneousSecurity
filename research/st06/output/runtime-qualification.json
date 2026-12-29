@@ -1,0 +1,28 @@
+{
+  "schema": "HS-ST06/portable-runtime/v1",
+  "runtime": "Python stdlib",
+  "models": {
+    "protocol": {
+      "weights_sha256": "a7b9cacd0a22673d5129dba513ecd819dd8cb78be497616c3ead17c544f5672a",
+      "bytes": 2914,
+      "rows": 270,
+      "prediction_and_confidence_parity": 270,
+      "inference_total_ms": 3.7886
+    },
+    "anomaly": {
+      "weights_sha256": "504d4ea718dec712f035f3b39fa32c1ab1be15c119e621552923c0d68ce9987f",
+      "bytes": 6022,
+      "rows": 600,
+      "prediction_and_confidence_parity": 600,
+      "inference_total_ms": 13.1386
+    },
+    "reviewer": {
+      "weights_sha256": "50116a82b1c6446d1a11a78a367cc875ce3b43ed352e8de0280416b5d56a1cfc",
+      "bytes": 1769,
+      "rows": 72,
+      "prediction_and_confidence_parity": 72,
+      "inference_total_ms": 2.1338
+    }
+  },
+  "negative_checks": 24
+}
