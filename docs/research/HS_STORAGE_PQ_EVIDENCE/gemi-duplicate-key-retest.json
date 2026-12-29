@@ -1,0 +1,6 @@
+{
+  "test": "ambiguous_duplicate_receipt_member_accepted",
+  "cli_exit": 0,
+  "restored_exact": true,
+  "qualification": "confirmed parser ambiguity; no forged ciphertext, no encryption break; require strict JSON at boundary"
+}
