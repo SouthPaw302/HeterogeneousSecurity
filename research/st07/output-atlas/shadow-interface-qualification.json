@@ -1,0 +1,40 @@
+{
+  "schema": "HS-ST07/actual-shadow-interface/v1",
+  "checks": [
+    {
+      "test": "current",
+      "pass": true
+    },
+    {
+      "test": "stale_signed",
+      "pass": true
+    },
+    {
+      "test": "forged_signature",
+      "pass": true
+    },
+    {
+      "test": "witness_loss",
+      "pass": true
+    },
+    {
+      "test": "actual_policy_parser_valid",
+      "pass": true
+    },
+    {
+      "test": "actual_policy_parser_invalid",
+      "pass": true
+    },
+    {
+      "test": "numeric_telemetry",
+      "pass": true
+    },
+    {
+      "test": "malformed_telemetry_refused",
+      "pass": true
+    }
+  ],
+  "total": 8,
+  "passed": 8,
+  "live_integration": false
+}
