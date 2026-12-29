@@ -1,0 +1,10 @@
+# HS-ST07 — corrective native-swarm batch
+
+Rafael directed that ST06's failed classifiers be improved before starting later work, and that the native Gemini Antigravity swarm and its previously observed addressed-board architecture be used. ST06 results and weights remain frozen. No production changes, no provider-side authorization or owner data.
+
+Three independent native swarm roles:
+- Protocol: incorporate real deterministic cryptographic/format and scope observations in a hybrid diagnostic classifier, not visual guesses about signatures. Preserve a strong deterministic comparator and actual signature gate.
+- Anomaly: train on previous observed ST06 evidence and new mixed, temporally shifted synthetic training windows. Use new seeds, separate calibration and held-out data, stronger threshold rules and abstention. Include genuinely ambiguous and mixed cases; do not lower standards or remove errors from denominators.
+- Reviewer: deterministic parser/graph gate handles invalid policies. Train risk triage on valid policy mutations and bounded static or limited-probe evidence; use actual HS Policy evaluator with disjoint probe masks against existing oracle for labels. Never claim a finite probe is complete policy proof.
+
+Workers write independent scripts and do not execute tests or authorize themselves; Atlas runs actual models, inspects changes, then independently verifies outputs. Novel holdout seeds 706/806/906 or other explicitly reserved disjoint seeds, not ST06 observed sets. No retuning against final holdout. Frozen weight artifacts exported as portable JSON (no pickle). Report model, baseline, full denominators, abstentions and dangerous false-safe predictions; preserve the ST06 scientific superiority gate for claims of improvement. Functional diagnostic qualification additionally requires ≥95% precision/accuracy on clear cases and no confident false-safe decisions; model not required or permitted to beat the cryptographic oracle. If model and deterministic rule tie, record redundancy and retain deterministic authority. Any new ambiguity/mixed class is separately reported. The swarm is not the final verifier.
