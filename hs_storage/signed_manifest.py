@@ -154,10 +154,9 @@ def checkpoint_for(envelope, trust):
                                        b["previous_checkpoint_sha256"], envelope)
 
 
-def sign(receipt, trust, private_keys, previous=None):
-    """Owner signing step. Private signing keys never needed during restore."""
+def prepare_body(receipt, trust, previous=None):
+    """Construct a single unsigned proposal; each independent signer verifies scope."""
     _check_receipt(receipt)
-    require(type(private_keys) is dict and set(private_keys) == set(SIGNERS), "signer_count")
     if previous is None:
         seq, prev_manifest, prev_checkpoint = 0, ZERO, ZERO
     else:
@@ -165,20 +164,46 @@ def sign(receipt, trust, private_keys, previous=None):
         seq = prev["body"]["sequence"] + 1
         prev_manifest = anchor.digest(prev)
         prev_checkpoint = anchor.digest(checkpoint_for(prev, trust))
-    body = validate_body(dict(schema=SCHEMA, project=trust.project, object_id=trust.object_id,
+    return validate_body(dict(schema=SCHEMA, project=trust.project, object_id=trust.object_id,
                               generation=trust.generation, recipient_sha256=trust.recipient_hash,
                               sequence=seq, previous_manifest_sha256=prev_manifest,
                               previous_checkpoint_sha256=prev_checkpoint, age_version=VERSION,
                               algorithm=ALGORITHM, ciphertext_sha256=receipt["ciphertext_sha256"],
                               ciphertext_bytes=receipt["ciphertext_bytes"]), trust)
-    proofs = []
-    for alg, pub in trust.signing_pins:
-        key = private_keys[alg]
-        require(isinstance(key, ALGORITHMS[alg][2]) and
-                key.public_key().public_bytes_raw() == pub, "private_signer_scope")
-        kid = key_id(pub)
-        proofs.append(dict(algorithm=alg, key_id=kid, signature=b64(key.sign(message(body,alg,kid)))))
-    return verify(dict(body=body, proofs=proofs), trust)
+
+
+def sign_one(body, trust, algorithm, key):
+    """One signer, one private key; the other private key is never required.
+    Operators must independently validate that the proposal is authorized.
+    """
+    b = validate_body(body, trust)
+    require(type(algorithm) is str and algorithm in SIGNERS,"unknown_signer")
+    public = dict(trust.signing_pins)[algorithm]
+    require(isinstance(key, ALGORITHMS[algorithm][2]) and
+            key.public_key().public_bytes_raw()==public,"private_signer_scope")
+    kid=key_id(public)
+    return dict(algorithm=algorithm,key_id=kid,signature=b64(key.sign(message(b,algorithm,kid))))
+
+
+def combine(body, trust, proofs):
+    """Public-only combiner; checks exact proposal, both pinned signatures."""
+    require(type(proofs) is list and len(proofs)==len(SIGNERS),"signature_count")
+    # Accept one proof from each signer, in either transport arrival order.
+    by_alg={}
+    for proof in proofs:
+        require(type(proof) is dict and len(proof)==3,"signature_fields")
+        exact(proof,"algorithm key_id signature")
+        alg=proof["algorithm"]
+        require(type(alg) is str and alg in SIGNERS and alg not in by_alg,"signature_scope")
+        by_alg[alg]=proof
+    return verify(dict(body=body,proofs=[by_alg[a] for a in SIGNERS]),trust)
+
+
+def sign(receipt, trust, private_keys, previous=None):
+    """Convenience only for local synthetic tests; separate owners use sign_one."""
+    require(type(private_keys) is dict and set(private_keys)==set(SIGNERS),"signer_count")
+    body=prepare_body(receipt,trust,previous)
+    return combine(body,trust,[sign_one(body,trust,a,private_keys[a]) for a in SIGNERS])
 
 
 def advance_local_witnesses(envelope, trust, witnesses):
