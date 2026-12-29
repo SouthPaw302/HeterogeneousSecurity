@@ -250,7 +250,8 @@ def identity_snapshot(vault, identity, trust):
     fd = os.open(key, os.O_RDONLY | os.O_NOFOLLOW | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as f:
         st = os.fstat(f.fileno())
-        require(stat.S_ISREG(st.st_mode) and st.st_mode & 0o077 == 0, "identity_permissions")
+        require(stat.S_ISREG(st.st_mode) and st.st_uid == os.getuid() and st.st_mode & 0o077 == 0,
+                "identity_permissions")
         require(st.st_size <= 16384, "identity_size")
         raw = f.read(16385)
         require(0 < len(raw) <= 16384, "identity_size")
@@ -274,11 +275,13 @@ def restore(vault, envelope, trust, ciphertext, destination, identity, attest,
     env = verify(envelope, trust)
     dst = _destination(destination)
     verify_latest(env, trust, attest)
-    with identity_snapshot(vault, identity, trust) as key:
-        with tempfile.TemporaryDirectory(prefix=".hs-restore-", dir=dst.parent) as d:
-            stage = Path(d) / "plaintext"
+    with tempfile.TemporaryDirectory(prefix=".hs-restore-", dir=dst.parent) as d:
+        stage = Path(d) / "plaintext"
+        with identity_snapshot(vault, identity, trust) as key:
             result = vault.restore(ciphertext, stage, key, receipt_from_body(env["body"]),
                                    plaintext_sha256=plaintext_sha256)
-            verify_latest(env, trust, attest)
-            _publish(stage, dst)
+        # The ephemeral identity snapshot is closed before the next witness wait.
+        # Plaintext staging must be on a private owner-controlled encrypted volume.
+        verify_latest(env, trust, attest)
+        _publish(stage, dst)
     return result
